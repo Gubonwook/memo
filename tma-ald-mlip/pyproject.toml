@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tma-ald-mlip"
+version = "0.1.0"
+description = "Reproducible starter structures and MLIP screening workflow for TMA on hydroxylated alumina and silica"
+requires-python = ">=3.10"
+dependencies = ["ase>=3.24", "pymatgen>=2024.1", "numpy>=1.26"]
+
+[project.optional-dependencies]
+mace = ["mace-torch>=0.3.10"]
+sevennet = ["sevenn>=0.12.1"]
+orb = ["orb-models>=0.5"]
+test = ["pytest>=8"]
+
+[project.scripts]
+tma-ald = "ald_mlip.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
