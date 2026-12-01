@@ -1,0 +1,5 @@
+# Model binaries: retrieve from the original owners rather than committing them.
+weights/
+*.pt
+*.pkl
+*.part
