@@ -125,3 +125,33 @@ def test_training_context_has_no_answer_and_has_negatives(tmp_path):
 def test_conflicting_labels_dropped(tmp_path):
     n = to_train([rec("a", ["TMA"]), rec("b", ["TMA"], outcome="none"), rec("c", ["X"]), rec("d", ["X"])], tmp_path)
     assert n["decision.train"] == 1
+
+
+def test_extra_body_reaches_request(monkeypatch):
+    import io
+
+    from ald_extract import llm as L
+    from ald_extract.config import Config
+    monkeypatch.setenv("ALD_LLM_BASE_URL", "http://x/v1"); monkeypatch.setenv("ALD_LLM_MODEL", "m")
+    monkeypatch.setenv("ALD_LLM_EXTRA", '{"chat_template_kwargs": {"enable_thinking": false}}')
+    sent = {}
+
+    def fake(req, timeout):
+        sent.update(json.loads(req.data))
+        return io.BytesIO(b'{"choices":[{"message":{"content":"ok"}}]}')
+    monkeypatch.setattr(L.urllib.request, "urlopen", fake)
+    assert L.OpenAICompatLLM(Config.from_env().llm).chat([]) == "ok"
+    assert sent["chat_template_kwargs"] == {"enable_thinking": False}
+
+
+def test_decision_eval_and_chat_use_same_prompt(tmp_path):
+    from ald_extract.evaluate import evaluate_decisions
+    to_train([rec("a", ["TMA"]), rec("b", ["X"], outcome="none")], tmp_path)
+    rows = [json.loads(l) for l in (tmp_path / "decision.train.jsonl").read_text(encoding="utf-8").splitlines()]
+    chat = [json.loads(l) for l in (tmp_path / "decision_chat.train.jsonl").read_text(encoding="utf-8").splitlines()]
+    llm = FakeLLM(lambda m: "growth")
+    r = next(iter(evaluate_decisions(rows, llm).values()))
+    assert r["accuracy"] == 0.5 and r["balanced_accuracy"] == 0.5 == r["majority"]
+    assert [c[0][0]["content"] for c in llm.calls] == [c["messages"][0]["content"] for c in chat]
+    assert "growth" not in chat[0]["messages"][0]["content"].split("보기:")[0]      # 정답이 새지 않음
+    assert next(iter(evaluate_decisions(rows, FakeLLM(lambda m: "모르겠음")).values()))["invalid"] == 2

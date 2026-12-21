@@ -8,6 +8,7 @@
   ald-extract export-notes ./brain [--redact]        # 듀얼 브레인 노트 (마크다운 + index.md)
   ald-extract export-chunks chunks.jsonl [--redact]  # 검색용 조각
   ald-extract export-train ./train [--allow-unverified] [--redact]  # 학습용 JSONL
+  ald-extract eval-decision train/decision.test.jsonl   # 판정 정확도 (튜닝 전후 비교)
   ald-extract schema schema.json                     # JSON 스키마 저장
 """
 import argparse
@@ -16,7 +17,7 @@ import sys
 from pathlib import Path
 
 from .config import Config
-from .evaluate import evaluate_many
+from .evaluate import evaluate_decisions, evaluate_many
 from .export import to_csv, to_cypher
 from .export_ai import to_chunks, to_notes, to_train
 from .extract import extract_record
@@ -55,6 +56,7 @@ def main(argv=None) -> int:
         q = sub.add_parser(name); q.add_argument("out"); q.add_argument("--redact", action="store_true")
         if name == "export-train":
             q.add_argument("--allow-unverified", action="store_true")
+    sub.add_parser("eval-decision").add_argument("file")
     sub.add_parser("schema").add_argument("out")
     a = ap.parse_args(argv)
     cfg = Config.from_env()
@@ -86,6 +88,12 @@ def main(argv=None) -> int:
         print(json.dumps(n, ensure_ascii=False))
         if not sum(n.values()):
             print("0건입니다. review_status가 human_verified인 기록만 씁니다.", file=sys.stderr)
+    elif a.cmd == "eval-decision":
+        if not cfg.llm.ready:
+            print("ALD_LLM_BASE_URL / ALD_LLM_MODEL 이 설정되지 않았습니다 (.env 확인)", file=sys.stderr)
+            return 2
+        rows = [json.loads(l) for l in Path(a.file).read_text(encoding="utf-8").splitlines() if l.strip()]
+        print(json.dumps(evaluate_decisions(rows, OpenAICompatLLM(cfg.llm)), ensure_ascii=False, indent=2))
     elif a.cmd == "schema":
         Path(a.out).write_text(json.dumps(PaperRecord.model_json_schema(), ensure_ascii=False, indent=2), encoding="utf-8"); print("저장:", a.out)
     elif a.cmd == "eval":

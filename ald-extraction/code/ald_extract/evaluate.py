@@ -51,3 +51,25 @@ def evaluate_many(preds: list[PaperRecord], golds: list[PaperRecord], rel_tol: f
     prec, rec = (tp / npred if npred else 0), (tp / ng if ng else 0)
     return {"papers": rows, "micro_precision": round(prec, 4), "micro_recall": round(rec, 4),
             "micro_f1": round(2 * prec * rec / (prec + rec), 4) if prec + rec else 0.0}
+
+
+def evaluate_decisions(rows: list[dict], llm) -> dict:
+    """판정 문제를 풀려 균형 정확도를 잰다. 보기에 없는 답은 오답(invalid)으로 센다.
+    majority는 '항상 가장 흔한 답'의 균형 정확도다. 이보다 높지 않으면 배운 것이 없다."""
+    from .export_ai import decision_prompt
+    out: dict[str, dict] = {}
+    for q in dict.fromkeys(r["question"] for r in rows):
+        part = [r for r in rows if r["question"] == q]
+        conf: dict[str, dict[str, int]] = {}
+        invalid = 0
+        for r in part:
+            ans = llm.chat([{"role": "user", "content": decision_prompt(r)}], temperature=0.0, max_tokens=256).strip().strip("`'\". ").lower()
+            if ans not in r["options"]:
+                ans, invalid = "invalid", invalid + 1
+            c = conf.setdefault(r["label"], {})
+            c[ans] = c.get(ans, 0) + 1
+        rec = {k: round(v.get(k, 0) / sum(v.values()), 4) for k, v in conf.items()}
+        out[q] = {"n": len(part), "accuracy": round(sum(v.get(k, 0) for k, v in conf.items()) / len(part), 4),
+                  "balanced_accuracy": round(sum(rec.values()) / len(rec), 4), "majority": round(1 / len(rec), 4),
+                  "recall_by_label": rec, "invalid": invalid, "confusion": conf}
+    return out

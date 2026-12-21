@@ -1,7 +1,7 @@
 # ALD 논문 데이터셋 만들기: 다른 LLM이 따라 하는 작업 지침
 
 2026-12-21 · 이 문서는 **어떤 LLM이든 읽고 같은 형식의 데이터셋을 만들 수 있게** 쓴 지침입니다.
-코드 설치와 연결은 [build-guide.md](build-guide.md), 완성 예시는 [examples/](examples/)를 봅니다.
+코드 설치와 연결은 [build-guide.md](build-guide.md), 완성 예시는 [examples/](examples/), 모델 튜닝은 [QWEN4_TUNING.md](QWEN4_TUNING.md)를 봅니다.
 
 ---
 
@@ -201,6 +201,7 @@ ald-extract schema        ./schema.json
 | `chat.*.jsonl` `figure_value` | 그림 정보 → 특정 점의 값 | 그림 질의응답 |
 | `chat.*.jsonl` `text_figure_match` | 본문 값이 그림과 맞나 (맞는 예 + 값을 바꾼 틀린 예) | 검증 모델 |
 | `decision.*.jsonl` | 조건 → 성장/지연/부분/없음 | 판정 모델, 분류기 |
+| `decision_chat.*.jsonl` | 위와 같은 문제를 대화 형식으로 | LLM LoRA ([QWEN4_TUNING.md](QWEN4_TUNING.md)) |
 
 지키는 원칙:
 

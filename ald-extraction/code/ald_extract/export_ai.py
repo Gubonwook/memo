@@ -181,6 +181,18 @@ def usable(m: Measurement) -> bool:
     return m.value is not None and m.confidence >= 0.7 and not [f for f in m.flags if f.startswith("v:") and f not in OK_FLAGS]
 
 
+def decision_prompt(row: dict) -> str:
+    """판정 문제를 LLM에 묻는 글로. 학습과 평가가 반드시 같은 글을 쓰게 한 곳에 둔다."""
+    s, o = row["state"], []
+    for k, name in (("precursors", "전구체"), ("coreactants", "반응물")):
+        o.append(f"{name}: " + ("; ".join(x["name"] + (f" | SMILES {x['smiles']}" if x.get("smiles") else "")
+                 + (" | 플라즈마" if x.get("plasma") else "") + (f" | {x['pulse_s']:g} s" if x.get("pulse_s") else "") for x in s[k]) or "정보 없음"))
+    for k, name, unit in (("material", "막", ""), ("substrate", "기판", ""), ("surface_treatment", "표면 처리", ""), ("temp_c", "온도", " °C"),
+                          ("cycles", "사이클", ""), ("sequence", "순서", "")):
+        o.append(f"{name}: " + (f"{s[k]}{unit}" if s.get(k) not in (None, "") else "정보 없음"))
+    return "\n".join(o) + f"\n\n질문: {row['question']}\n보기: {' / '.join(row['options'])}\n보기 중 하나만 그대로 출력하세요."
+
+
 def to_train(records: list[PaperRecord], out: Path, allow_unverified: bool = False, redact: bool = False) -> dict[str, int]:
     """human_verified만 쓴다. 형식 확인용으로만 allow_unverified=True."""
     recs = [r for r in records if allow_unverified or r.review_status == "human_verified"]
@@ -230,7 +242,9 @@ def to_train(records: list[PaperRecord], out: Path, allow_unverified: bool = Fal
         dec[sp] = [v[0] for v in by.values() if len({x["label"] for x in v}) == 1]
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     n = {}
-    for name, d in (("chat", chat), ("decision", dec)):
+    dchat = {sp: [{"messages": [{"role": "user", "content": decision_prompt(x)}, {"role": "assistant", "content": x["label"]}],
+                   "meta": {"task": "decision", **x["meta"], "precursor": x["group"]}} for x in rows] for sp, rows in dec.items()}
+    for name, d in (("chat", chat), ("decision", dec), ("decision_chat", dchat)):
         for sp, rows in d.items():
             _dump(rows, out / f"{name}.{sp}.jsonl"); n[f"{name}.{sp}"] = len(rows)
     return n

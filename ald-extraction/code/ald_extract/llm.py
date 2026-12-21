@@ -22,7 +22,7 @@ class OpenAICompatLLM:
     def chat(self, messages: list[dict], temperature: float = 0.0,
              json_mode: bool = False, max_tokens: int = 8192, **extra: Any) -> str:
         body: dict[str, Any] = {"model": self.ep.model, "messages": messages,
-                                "temperature": temperature, "max_tokens": max_tokens, **extra}
+                                "temperature": temperature, "max_tokens": max_tokens, **self.ep.extra, **extra}
         if json_mode:
             body["response_format"] = {"type": "json_object"}
         url = self.ep.base_url.rstrip("/") + "/chat/completions"
