@@ -1,0 +1,928 @@
+{
+ "paper_id": "song2019-tio2-ald-ale",
+ "title": "Integrated Isothermal Atomic Layer Deposition/Atomic Layer Etching Supercycles for Area-Selective Deposition of TiO2",
+ "doi": "10.1021/acs.chemmater.9b01143",
+ "url": "https://par.nsf.gov/servlets/purl/10147516",
+ "license": "공개 원고 (CC 아님, ACS 저작권)",
+ "year": 2019,
+ "processes": [
+  {
+   "label": "01",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (-OH)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 0.38,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "SE",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 4795, Fig. 2a",
+      "summary": ""
+     },
+     "norm_value": 0.038000000000000006,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "02",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (-OH)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 150.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 0.41,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "SE / QCM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Experimental",
+      "summary": ""
+     },
+     "norm_value": 0.041,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "03",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (-H)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "delayed",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [],
+   "notes": ""
+  },
+  {
+   "label": "04",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (-OH)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 420,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 5) 반복",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 12.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "SE",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 4796",
+      "summary": ""
+     },
+     "norm_value": 12.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "supercycle 14회. cycle은 ALD만 합산"
+  },
+  {
+   "label": "05",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (-H)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 420,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 5) 반복",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 0.2,
+     "unit": "nm",
+     "condition": "상한값 (<)",
+     "method_of_measurement": "SE",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 4796",
+      "summary": ""
+     },
+     "norm_value": 0.2,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "supercycle 14회"
+  },
+  {
+   "label": "06",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (-OH)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 540,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 5) 반복",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 15.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "SE",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 4796",
+      "summary": ""
+     },
+     "norm_value": 15.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "supercycle 18회. cycle은 ALD만 합산"
+  },
+  {
+   "label": "07",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (-H)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 540,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 5) 반복",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 0.5,
+     "unit": "nm",
+     "condition": "상한값 (<)",
+     "method_of_measurement": "SE",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 4796",
+      "summary": ""
+     },
+     "norm_value": 0.5,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "supercycle 18회; 다른 곳은 0.5와 0.9 nm로 보고"
+  },
+  {
+   "label": "08",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (-H)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 600,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 5) 반복",
+   "measurements": [],
+   "notes": "supercycle 20회. 'several nanometers', 선택성 상실"
+  },
+  {
+   "label": "09",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (-OH) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 300,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 9.2,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "TEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 4799, Fig. 5a–b",
+      "summary": ""
+     },
+     "norm_value": 9.2,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "10",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (-H) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 300,
+   "growth_outcome": "delayed",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [],
+   "notes": "SiO2보다 다소 얇은 막"
+  },
+  {
+   "label": "11",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (-OH) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 240,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 5) 반복",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 3.8,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "TEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Fig. 5c",
+      "summary": ""
+     },
+     "norm_value": 3.8,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "supercycle 8회"
+  },
+  {
+   "label": "12",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (-H) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 240,
+   "growth_outcome": "none",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 5) 반복",
+   "measurements": [],
+   "notes": "supercycle 8회; 증착 안 보임"
+  },
+  {
+   "label": "13",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (-OH) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 300,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 5) 반복",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 7.8,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "TEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Fig. 5d",
+      "summary": ""
+     },
+     "norm_value": 7.8,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "supercycle 10회"
+  },
+  {
+   "label": "14",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (-H) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 300,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 5) 반복",
+   "measurements": [],
+   "notes": "supercycle 10회; 입자 몇 개"
+  },
+  {
+   "label": "15",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (-OH) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 300,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 5) 반복 + ALE 20",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 8.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "TEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Fig. 5e–f",
+      "summary": ""
+     },
+     "norm_value": 8.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "supercycle 10회"
+  },
+  {
+   "label": "16",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (-H) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 170.0,
+   "reactor_pressure_torr": null,
+   "cycles": 300,
+   "growth_outcome": "none",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 5) 반복 + ALE 20",
+   "measurements": [],
+   "notes": "supercycle 10회; 입자 안 보임"
+  },
+  {
+   "label": "17",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (-OH) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 150.0,
+   "reactor_pressure_torr": null,
+   "cycles": 360,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 7) 반복 + ALE 20",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 8.7,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "TEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 4800, Fig. 7",
+      "summary": ""
+     },
+     "norm_value": 8.7,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "supercycle 12회"
+  },
+  {
+   "label": "18",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (-H) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 150.0,
+   "reactor_pressure_torr": null,
+   "cycles": 360,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 7) 반복 + ALE 20",
+   "measurements": [],
+   "notes": "supercycle 12회; 10 nm 이하 입자"
+  },
+  {
+   "label": "19",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (-OH) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 150.0,
+   "reactor_pressure_torr": null,
+   "cycles": 420,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 7) 반복 + ALE 20",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 11.8,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "TEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 4800, Fig. 7",
+      "summary": ""
+     },
+     "norm_value": 11.8,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "supercycle 14회"
+  },
+  {
+   "label": "20",
+   "material": "TiO2",
+   "precursors": [
+    {
+     "name": "TiCl4",
+     "smiles": "[Cl][Ti]([Cl])([Cl])[Cl]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (-H) (패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 150.0,
+   "reactor_pressure_torr": null,
+   "cycles": 420,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "(ALD 30 + ALE 7) 반복 + ALE 20",
+   "measurements": [],
+   "notes": "supercycle 14회; 입자가 더 크고 많음"
+  }
+ ],
+ "figures": [],
+ "issues": [
+  "ALD 300 cycles에서 9.2 nm: GPC 0.38 Å이면 약 11.4 nm. 패턴과 평판 시료 차이일 수 있음 → 두 값 모두 유지",
+  "supercycle 8회 3.8 nm, 10회 7.8 nm: 2회 차이로 두 배. 평판 기준 8회 예상은 약 6.6 nm → 두 값 모두 유지. Fig. 5c 확인"
+ ],
+ "review_status": "ai_checked",
+ "extractor": "claude-opus-5-5",
+ "schema_version": "0.2"
+}

@@ -1,0 +1,223 @@
+{
+ "paper_id": "merkx2022-al-precursors-hacac",
+ "title": "Relation between Reactive Surface Sites and Precursor Choice for Area-Selective Atomic Layer Deposition Using Small Molecule Inhibitors",
+ "doi": "10.1021/acs.jpcc.1c10816",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935369",
+ "license": "CC BY 4.0",
+ "year": 2022,
+ "processes": [
+  {
+   "label": "01",
+   "material": "",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "[CH3][Al]([CH3])[CH3]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [],
+   "substrate": "Al2O3 (분말, ALD 코팅)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 150.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "",
+   "adsorption_outcome": "yes",
+   "supercycle": "흡착 실험",
+   "measurements": [],
+   "notes": "억제제 없는 기준. 정량값 없음"
+  },
+  {
+   "label": "02",
+   "material": "",
+   "precursors": [
+    {
+     "name": "DMAI",
+     "smiles": "CC(C)[O][Al]([CH3])[CH3]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [],
+   "substrate": "Al2O3 (분말, ALD 코팅)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 150.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "",
+   "adsorption_outcome": "yes",
+   "supercycle": "흡착 실험",
+   "measurements": [],
+   "notes": "억제제 없는 기준. 정량값 없음"
+  },
+  {
+   "label": "03",
+   "material": "",
+   "precursors": [
+    {
+     "name": "TDMAA",
+     "smiles": "C[N](C)[Al]([N](C)C)[N](C)C",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [],
+   "substrate": "Al2O3 (분말, ALD 코팅)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 150.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "",
+   "adsorption_outcome": "yes",
+   "supercycle": "흡착 실험",
+   "measurements": [],
+   "notes": "억제제 없는 기준. 정량값 없음"
+  },
+  {
+   "label": "04",
+   "material": "",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "[CH3][Al]([CH3])[CH3]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [],
+   "substrate": "Al2O3 (분말, ALD 코팅)",
+   "surface_treatment": "Hacac (acetylacetone)",
+   "is_area_selective": true,
+   "deposition_temp_c": 150.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "",
+   "adsorption_outcome": "partial",
+   "supercycle": "흡착 실험",
+   "measurements": [],
+   "notes": "흡착의 약 1/3 차단, 첫 도즈 선택비 0.2"
+  },
+  {
+   "label": "05",
+   "material": "",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "[CH3][Al]([CH3])[CH3]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [],
+   "substrate": "Al2O3 (분말, ALD 코팅)",
+   "surface_treatment": "Hacac (acetylacetone)",
+   "is_area_selective": true,
+   "deposition_temp_c": 100.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "",
+   "adsorption_outcome": "partial",
+   "supercycle": "흡착 실험",
+   "measurements": [],
+   "notes": "약 20% 차단"
+  },
+  {
+   "label": "06",
+   "material": "",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "[CH3][Al]([CH3])[CH3]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [],
+   "substrate": "Al2O3 (분말, ALD 코팅)",
+   "surface_treatment": "Hacac (acetylacetone)",
+   "is_area_selective": true,
+   "deposition_temp_c": 250.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "",
+   "adsorption_outcome": "partial",
+   "supercycle": "흡착 실험",
+   "measurements": [],
+   "notes": "약 45% 차단"
+  },
+  {
+   "label": "07",
+   "material": "",
+   "precursors": [
+    {
+     "name": "DMAI",
+     "smiles": "CC(C)[O][Al]([CH3])[CH3]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [],
+   "substrate": "Al2O3 (분말, ALD 코팅)",
+   "surface_treatment": "Hacac (acetylacetone)",
+   "is_area_selective": true,
+   "deposition_temp_c": 150.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "",
+   "adsorption_outcome": "partial",
+   "supercycle": "흡착 실험",
+   "measurements": [],
+   "notes": "차단 효율 98% 이상"
+  },
+  {
+   "label": "08",
+   "material": "",
+   "precursors": [
+    {
+     "name": "TDMAA",
+     "smiles": "C[N](C)[Al]([N](C)C)[N](C)C",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [],
+   "substrate": "Al2O3 (분말, ALD 코팅)",
+   "surface_treatment": "Hacac (acetylacetone)",
+   "is_area_selective": true,
+   "deposition_temp_c": 150.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "",
+   "adsorption_outcome": "no",
+   "supercycle": "흡착 실험",
+   "measurements": [],
+   "notes": "흡착 관찰 안 됨. 효율은 정량 안 함"
+  }
+ ],
+ "figures": [],
+ "issues": [],
+ "review_status": "ai_checked",
+ "extractor": "claude-opus-5-5",
+ "schema_version": "0.2"
+}

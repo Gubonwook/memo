@@ -1,0 +1,1056 @@
+{
+ "paper_id": "zhang2023-zns",
+ "title": "Inherent area-selective atomic layer deposition of ZnS",
+ "doi": "10.1039/d3dt01435e",
+ "url": "https://pubs.rsc.org/en/content/articlepdf/2023/dt/d3dt01435e",
+ "license": "CC BY 3.0",
+ "year": 2023,
+ "processes": [
+  {
+   "label": "01",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Ti",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 350.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.2,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9623–9624, Fig. 1a",
+      "summary": ""
+     },
+     "norm_value": 0.12,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "초기 성장 속도"
+  },
+  {
+   "label": "02",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Ti",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 400.0,
+   "reactor_pressure_torr": null,
+   "cycles": 100,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 3.5,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9623–9624, Fig. 1b",
+      "summary": ""
+     },
+     "norm_value": 0.35000000000000003,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    },
+    {
+     "name": "thickness",
+     "value": 35.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9623–9624, Fig. 1b",
+      "summary": ""
+     },
+     "norm_value": 35.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "첫 100 cycles 평균, 이후 약 1.0"
+  },
+  {
+   "label": "03",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Ti",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 500.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 6.2,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9623–9624, Fig. 1a",
+      "summary": ""
+     },
+     "norm_value": 0.6200000000000001,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "CVD성 성장. ALD 거동 아님"
+  },
+  {
+   "label": "04",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiO2",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 350.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 0.7,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1a",
+      "summary": ""
+     },
+     "norm_value": 0.06999999999999999,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    },
+    {
+     "name": "nucleation_delay",
+     "value": 0.0,
+     "unit": "cycle",
+     "condition": "지연 없음",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1a",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "05",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiO2",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 400.0,
+   "reactor_pressure_torr": null,
+   "cycles": 100,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.0,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1b",
+      "summary": ""
+     },
+     "norm_value": 0.1,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    },
+    {
+     "name": "thickness",
+     "value": 10.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1b",
+      "summary": ""
+     },
+     "norm_value": 10.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    },
+    {
+     "name": "nucleation_delay",
+     "value": 0.0,
+     "unit": "cycle",
+     "condition": "지연 없음",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1b",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "06",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiO2",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 450.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.0,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1a",
+      "summary": ""
+     },
+     "norm_value": 0.1,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "400–500 °C에서 일정하다는 서술 기준"
+  },
+  {
+   "label": "07",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiO2",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 500.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.0,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1a",
+      "summary": ""
+     },
+     "norm_value": 0.1,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "400–500 °C에서 일정하다는 서술 기준"
+  },
+  {
+   "label": "08",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (native)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 400.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "nucleation_delay",
+     "value": 250.0,
+     "unit": "cycle",
+     "condition": "≥250",
+     "method_of_measurement": "SEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1b, 2",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "소량 핵생성 관찰"
+  },
+  {
+   "label": "09",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Al2O3",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 400.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "none",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "nucleation_delay",
+     "value": 250.0,
+     "unit": "cycle",
+     "condition": "≥250",
+     "method_of_measurement": "SEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1b, 2",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "10",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (native)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 400.0,
+   "reactor_pressure_torr": null,
+   "cycles": 1000,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 5.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "EDX",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9625, Fig. 2",
+      "summary": ""
+     },
+     "norm_value": 5.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "고립된 입자의 유효 두께"
+  },
+  {
+   "label": "11",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Al2O3",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 400.0,
+   "reactor_pressure_torr": null,
+   "cycles": 1000,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 3.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "EDX",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9625, Fig. 2",
+      "summary": ""
+     },
+     "norm_value": 3.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "고립된 입자의 유효 두께"
+  },
+  {
+   "label": "12",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (native)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 450.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "none",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 0.0,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1a",
+      "summary": ""
+     },
+     "norm_value": 0.0,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "400–500 °C에서 0이라는 서술 기준"
+  },
+  {
+   "label": "13",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (native)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 500.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "none",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 0.0,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1a",
+      "summary": ""
+     },
+     "norm_value": 0.0,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "400–500 °C에서 0이라는 서술 기준"
+  },
+  {
+   "label": "14",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Al2O3",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 450.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "none",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 0.0,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1a",
+      "summary": ""
+     },
+     "norm_value": 0.0,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "400–500 °C에서 0이라는 서술 기준"
+  },
+  {
+   "label": "15",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Al2O3",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 500.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "none",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 0.0,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9624, Fig. 1a",
+      "summary": ""
+     },
+     "norm_value": 0.0,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "400–500 °C에서 0이라는 서술 기준"
+  },
+  {
+   "label": "16",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Ti (Ti/SiO2 패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 450.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 80.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9628, Fig. 6",
+      "summary": ""
+     },
+     "norm_value": 80.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "17",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (Ti/SiO2 패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 450.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "none",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [],
+   "notes": ""
+  },
+  {
+   "label": "18",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiO2 (TiO2/Al2O3 패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 450.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 23.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "p. 9628, Fig. 6",
+      "summary": ""
+     },
+     "norm_value": 23.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "19",
+   "material": "ZnS",
+   "precursors": [
+    {
+     "name": "Zn",
+     "smiles": "[Zn]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "S",
+     "smiles": "S1SSSSSSS1",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Al2O3 (TiO2/Al2O3 패턴)",
+   "surface_treatment": "",
+   "is_area_selective": true,
+   "deposition_temp_c": 450.0,
+   "reactor_pressure_torr": null,
+   "cycles": 250,
+   "growth_outcome": "none",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [],
+   "notes": ""
+  }
+ ],
+ "figures": [],
+ "issues": [],
+ "review_status": "ai_checked",
+ "extractor": "claude-opus-5-5",
+ "schema_version": "0.2"
+}

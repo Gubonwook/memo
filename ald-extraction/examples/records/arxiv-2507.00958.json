@@ -1,0 +1,872 @@
+{
+ "paper_id": "arxiv-2507.00958",
+ "title": "Development of an Atomic Layer Deposition System for Deposition of Alumina as a Hydrogen Permeation Barrier",
+ "doi": "",
+ "url": "https://arxiv.org/abs/2507.00958",
+ "license": "arXiv non-exclusive (재배포 불가)",
+ "year": 2025,
+ "processes": [
+  {
+   "label": "S1",
+   "material": "Al2O3",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "C[Al](C)C",
+     "role": "metal",
+     "pulse_s": 0.1,
+     "purge_s": 30.0,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": 0.1,
+     "purge_s": 30.0
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 160.0,
+   "reactor_pressure_torr": null,
+   "cycles": 100,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.5,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 1",
+      "summary": "펄스 시간별 GPC"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "S2",
+   "material": "Al2O3",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "C[Al](C)C",
+     "role": "metal",
+     "pulse_s": 0.02,
+     "purge_s": 30.0,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": 0.1,
+     "purge_s": 30.0
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 160.0,
+   "reactor_pressure_torr": null,
+   "cycles": 100,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.2,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 1",
+      "summary": "펄스 시간별 GPC"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "S3",
+   "material": "Al2O3",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "C[Al](C)C",
+     "role": "metal",
+     "pulse_s": 0.1,
+     "purge_s": 30.0,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": 0.02,
+     "purge_s": 30.0
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 160.0,
+   "reactor_pressure_torr": null,
+   "cycles": 100,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.1,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 1",
+      "summary": "펄스 시간별 GPC"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "S4",
+   "material": "Al2O3",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "C[Al](C)C",
+     "role": "metal",
+     "pulse_s": 0.05,
+     "purge_s": 30.0,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": 0.05,
+     "purge_s": 30.0
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 160.0,
+   "reactor_pressure_torr": null,
+   "cycles": 100,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.2,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 1",
+      "summary": "펄스 시간별 GPC"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "S5",
+   "material": "Al2O3",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "C[Al](C)C",
+     "role": "metal",
+     "pulse_s": 0.02,
+     "purge_s": 30.0,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": 0.05,
+     "purge_s": 30.0
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 160.0,
+   "reactor_pressure_torr": null,
+   "cycles": 100,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.2,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 1",
+      "summary": "펄스 시간별 GPC"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "S6",
+   "material": "Al2O3",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "C[Al](C)C",
+     "role": "metal",
+     "pulse_s": 0.05,
+     "purge_s": 30.0,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": 0.02,
+     "purge_s": 30.0
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 160.0,
+   "reactor_pressure_torr": null,
+   "cycles": 100,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.1,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 1",
+      "summary": "펄스 시간별 GPC"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "S7",
+   "material": "Al2O3",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "C[Al](C)C",
+     "role": "metal",
+     "pulse_s": 0.02,
+     "purge_s": 30.0,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": 0.02,
+     "purge_s": 30.0
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 160.0,
+   "reactor_pressure_torr": null,
+   "cycles": 100,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.1,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 1",
+      "summary": "펄스 시간별 GPC"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "T100",
+   "material": "Al2O3",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "C[Al](C)C",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": 30.0,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": 30.0
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 100.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.14,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "ellipsometry",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 2",
+      "summary": "기울기"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    },
+    {
+     "name": "y_intercept",
+     "value": -9.0,
+     "unit": "Å",
+     "condition": "",
+     "method_of_measurement": "ellipsometry",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 2",
+      "summary": "y절편"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "50~200 cycles 네 점의 직선 맞춤. GPC ±0.07 Å/cycle, y절편 ±10 Å"
+  },
+  {
+   "label": "T160",
+   "material": "Al2O3",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "C[Al](C)C",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": 30.0,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": 30.0
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 160.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.27,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "ellipsometry",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 2",
+      "summary": "기울기"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    },
+    {
+     "name": "y_intercept",
+     "value": -18.0,
+     "unit": "Å",
+     "condition": "",
+     "method_of_measurement": "ellipsometry",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 2",
+      "summary": "y절편"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "50~200 cycles 네 점의 직선 맞춤. GPC ±0.05 Å/cycle, y절편 ±6 Å"
+  },
+  {
+   "label": "T210",
+   "material": "Al2O3",
+   "precursors": [
+    {
+     "name": "TMA",
+     "smiles": "C[Al](C)C",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": 30.0,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "H2O",
+     "smiles": "O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": 30.0
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 210.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.13,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "ellipsometry",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 2",
+      "summary": "기울기"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    },
+    {
+     "name": "y_intercept",
+     "value": -5.6,
+     "unit": "Å",
+     "condition": "",
+     "method_of_measurement": "ellipsometry",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "table",
+      "ref": "Table 2",
+      "summary": "y절편"
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "50~200 cycles 네 점의 직선 맞춤. GPC ±0.02 Å/cycle, y절편 ±0.3 Å"
+  }
+ ],
+ "figures": [
+  {
+   "label": "Fig. 3",
+   "panel": "",
+   "kind": "data",
+   "chart_type": "scatter + linear fit",
+   "page": null,
+   "caption": "",
+   "x_label": "ALD Cycles",
+   "x_unit": "cycle",
+   "x_scale": "linear",
+   "x_range": [
+    -10.0,
+    210.0
+   ],
+   "y_label": "Film Thickness",
+   "y_unit": "nm",
+   "y_scale": "linear",
+   "y_range": [
+    -2.2,
+    34.2
+   ],
+   "reading_method": "pixel",
+   "series": [
+    {
+     "name": "100°C (offset +10nm)",
+     "condition": "100 °C",
+     "marker": "blue circle",
+     "y_offset": 10.0,
+     "points": [
+      {
+       "x": 50.0,
+       "y": 15.14,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      },
+      {
+       "x": 100.0,
+       "y": 20.45,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      },
+      {
+       "x": 150.0,
+       "y": 25.24,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      },
+      {
+       "x": 200.0,
+       "y": 32.5,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      }
+     ]
+    },
+    {
+     "name": "160°C (offset +5nm)",
+     "condition": "160 °C",
+     "marker": "orange circle",
+     "y_offset": 5.0,
+     "points": [
+      {
+       "x": 50.0,
+       "y": 9.93,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      },
+      {
+       "x": 100.0,
+       "y": 15.58,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      },
+      {
+       "x": 150.0,
+       "y": 21.95,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      },
+      {
+       "x": 200.0,
+       "y": 29.04,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      }
+     ]
+    },
+    {
+     "name": "210°C",
+     "condition": "210 °C",
+     "marker": "green circle",
+     "y_offset": 0.0,
+     "points": [
+      {
+       "x": 50.0,
+       "y": 4.9,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      },
+      {
+       "x": 100.0,
+       "y": 10.99,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      },
+      {
+       "x": 150.0,
+       "y": 16.37,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      },
+      {
+       "x": 200.0,
+       "y": 21.95,
+       "y_err": null,
+       "spread": 0.0,
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "trend": "세 온도 모두 50~200 cycles에서 두께가 거의 직선으로 늘어난다. 분홍색 선은 맞춤선이며 점이 아니다.",
+   "unreadable": [
+    "캡션은 160°C +5 nm, 210°C +10 nm라고 하고 범례는 100°C +10 nm, 160°C +5 nm라고 한다. 범례대로 빼면 Table 2의 y절편과 맞으므로 범례를 따랐다."
+   ],
+   "derived": [
+    {
+     "name": "growth_per_cycle",
+     "value": 0.11374,
+     "unit": "nm/cycle",
+     "series": "100°C (offset +10nm)",
+     "method": "linear fit, n=4, R2=0.9914, y_offset 10 제거"
+    },
+    {
+     "name": "y_intercept",
+     "value": -0.885,
+     "unit": "nm",
+     "series": "100°C (offset +10nm)",
+     "method": "linear fit, n=4, R2=0.9914, y_offset 10 제거"
+    },
+    {
+     "name": "x_intercept",
+     "value": 7.8,
+     "unit": "cycle",
+     "series": "100°C (offset +10nm)",
+     "method": "linear fit, n=4, R2=0.9914, y_offset 10 제거"
+    },
+    {
+     "name": "growth_per_cycle",
+     "value": 0.1274,
+     "unit": "nm/cycle",
+     "series": "160°C (offset +5nm)",
+     "method": "linear fit, n=4, R2=0.9975, y_offset 5 제거"
+    },
+    {
+     "name": "y_intercept",
+     "value": -1.8,
+     "unit": "nm",
+     "series": "160°C (offset +5nm)",
+     "method": "linear fit, n=4, R2=0.9975, y_offset 5 제거"
+    },
+    {
+     "name": "x_intercept",
+     "value": 14.1,
+     "unit": "cycle",
+     "series": "160°C (offset +5nm)",
+     "method": "linear fit, n=4, R2=0.9975, y_offset 5 제거"
+    },
+    {
+     "name": "growth_per_cycle",
+     "value": 0.11306,
+     "unit": "nm/cycle",
+     "series": "210°C",
+     "method": "linear fit, n=4, R2=0.9993"
+    },
+    {
+     "name": "y_intercept",
+     "value": -0.58,
+     "unit": "nm",
+     "series": "210°C",
+     "method": "linear fit, n=4, R2=0.9993"
+    },
+    {
+     "name": "x_intercept",
+     "value": 5.1,
+     "unit": "cycle",
+     "series": "210°C",
+     "method": "linear fit, n=4, R2=0.9993"
+    }
+   ],
+   "links": [
+    {
+     "page": null,
+     "location": "Sec. III.1",
+     "sentence": "",
+     "before": "",
+     "after": "",
+     "summary": "50, 100, 150, 200 cycles로 온도별 성장 속도를 재고 직선으로 맞췄다. 그림은 보기 좋게 오프셋을 주었다고 밝힌다. 본문은 네 온도라고 쓰지만 그림과 표에는 세 온도만 있다.",
+     "checks": []
+    },
+    {
+     "page": null,
+     "location": "Table 2",
+     "sentence": "",
+     "before": "",
+     "after": "",
+     "summary": "직선 맞춤에서 얻은 GPC와 y절편을 온도별로 정리했다.",
+     "checks": [
+      {
+       "value": 1.14,
+       "unit": "Å/cycle",
+       "figure_value": 1.137,
+       "where": "fit:100°C (offset +10nm)",
+       "status": "agrees"
+      },
+      {
+       "value": -9.0,
+       "unit": "Å",
+       "figure_value": -8.8,
+       "where": "y_intercept:100°C (offset +10nm)",
+       "status": "agrees"
+      },
+      {
+       "value": 1.27,
+       "unit": "Å/cycle",
+       "figure_value": 1.274,
+       "where": "fit:160°C (offset +5nm)",
+       "status": "agrees"
+      },
+      {
+       "value": -18.0,
+       "unit": "Å",
+       "figure_value": -18.0,
+       "where": "y_intercept:160°C (offset +5nm)",
+       "status": "agrees"
+      },
+      {
+       "value": 1.13,
+       "unit": "Å/cycle",
+       "figure_value": 1.131,
+       "where": "fit:210°C",
+       "status": "agrees"
+      },
+      {
+       "value": -5.6,
+       "unit": "Å",
+       "figure_value": -5.8,
+       "where": "y_intercept:210°C",
+       "status": "agrees"
+      }
+     ]
+    }
+   ],
+   "n_samples": 1,
+   "flags": [
+    "caption_legend_conflict"
+   ]
+  }
+ ],
+ "issues": [
+  "Fig. 3 캡션과 범례의 오프셋 설명이 다름. 범례가 Table 2와 맞음.",
+  "본문은 네 온도에서 측정했다고 쓰지만 Fig. 3과 Table 2에는 세 온도만 있음."
+ ],
+ "review_status": "ai_checked",
+ "extractor": "claude-opus-5-5 + digitize.py",
+ "schema_version": "0.2"
+}

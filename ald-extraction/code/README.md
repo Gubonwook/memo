@@ -15,7 +15,14 @@ PDF → (본문·표·그림 파싱) → 자체 호스팅 LLM 구조화 추출 �
     ald-extract review                     # 사람 검토 큐
     ald-extract export-csv out.csv
     ald-extract export-cypher out.cypher   # cypher-shell -f out.cypher
+    ald-extract export-notes ./brain       # 듀얼 브레인 노트 (공개용은 --redact)
+    ald-extract export-chunks chunks.jsonl # 검색용 조각
+    ald-extract export-train ./train       # 학습용 JSONL (human_verified만)
     ald-extract eval ./gold                # gold/*.json (PaperRecord 형식) 대비 정확도
+
+## 그림 처리 (0.2)
+패널별로 읽고(`figures.py`), 색 점은 픽셀로 좌표를 구하고(`digitize.py`), 언급한 본문 문장에 연결해 값을 대조합니다(`link.py`).
+작업 규칙은 ../DATASET_GUIDE.md.
 
 ## 환경에 맞게 고칠 곳
 - 엔드포인트가 OpenAI 호환이 아니면 `ald_extract/llm.py`의 `OpenAICompatLLM.chat`만 교체.

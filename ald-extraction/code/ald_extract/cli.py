@@ -5,6 +5,10 @@
   ald-extract export-cypher out.cypher
   ald-extract review            # 사람 검토 큐 출력
   ald-extract eval ./gold_dir   # gold/*.json 과 data/records 비교
+  ald-extract export-notes ./brain [--redact]        # 듀얼 브레인 노트 (마크다운 + index.md)
+  ald-extract export-chunks chunks.jsonl [--redact]  # 검색용 조각
+  ald-extract export-train ./train [--allow-unverified] [--redact]  # 학습용 JSONL
+  ald-extract schema schema.json                     # JSON 스키마 저장
 """
 import argparse
 import json
@@ -14,8 +18,10 @@ from pathlib import Path
 from .config import Config
 from .evaluate import evaluate_many
 from .export import to_csv, to_cypher
+from .export_ai import to_chunks, to_notes, to_train
 from .extract import extract_record
 from .figures import extract_figures
+from .link import link_figures
 from .llm import OpenAICompatLLM
 from .parse import parse_pdf
 from .schema import PaperRecord
@@ -29,6 +35,7 @@ def run_one(pdf: Path, cfg: Config, store: Store, llm=None, vlm=None, with_figur
     rec = extract_record(paper, llm, extractor_name=cfg.llm.model)
     if paper.figures and (vlm is not None or cfg.vlm.ready):
         rec.figures = extract_figures(paper.figures, vlm or OpenAICompatLLM(cfg.vlm), cfg.fig_samples)
+    link_figures(rec, paper)                 # 그림 ↔ 본문 문장 연결, 직선 맞춤, 값 대조
     queue = verify_record(rec, paper)
     store.save(rec, queue)
     print(f"[{rec.paper_id}] 공정 {len(rec.processes)}개, 그림 {len(rec.figures)}개, 검토 필요 {len(queue)}건")
@@ -44,6 +51,11 @@ def main(argv=None) -> int:
     c = sub.add_parser("export-csv"); c.add_argument("out")
     y = sub.add_parser("export-cypher"); y.add_argument("out")
     e = sub.add_parser("eval"); e.add_argument("gold_dir")
+    for name in ("export-notes", "export-chunks", "export-train"):
+        q = sub.add_parser(name); q.add_argument("out"); q.add_argument("--redact", action="store_true")
+        if name == "export-train":
+            q.add_argument("--allow-unverified", action="store_true")
+    sub.add_parser("schema").add_argument("out")
     a = ap.parse_args(argv)
     cfg = Config.from_env()
     store = Store(cfg.data_dir)
@@ -65,6 +77,17 @@ def main(argv=None) -> int:
         to_csv(store.all(), Path(a.out)); print("저장:", a.out)
     elif a.cmd == "export-cypher":
         Path(a.out).write_text(";\n".join(to_cypher(store.all())) + ";\n", encoding="utf-8"); print("저장:", a.out)
+    elif a.cmd == "export-notes":
+        print("노트", to_notes(store.all(), Path(a.out), a.redact), "개 저장:", a.out)
+    elif a.cmd == "export-chunks":
+        print("조각", to_chunks(store.all(), Path(a.out), a.redact), "개 저장:", a.out)
+    elif a.cmd == "export-train":
+        n = to_train(store.all(), Path(a.out), a.allow_unverified, a.redact)
+        print(json.dumps(n, ensure_ascii=False))
+        if not sum(n.values()):
+            print("0건입니다. review_status가 human_verified인 기록만 씁니다.", file=sys.stderr)
+    elif a.cmd == "schema":
+        Path(a.out).write_text(json.dumps(PaperRecord.model_json_schema(), ensure_ascii=False, indent=2), encoding="utf-8"); print("저장:", a.out)
     elif a.cmd == "eval":
         golds = [PaperRecord.model_validate_json(p.read_text(encoding="utf-8")) for p in sorted(Path(a.gold_dir).glob("*.json"))]
         print(json.dumps(evaluate_many(store.all(), golds), ensure_ascii=False, indent=2))

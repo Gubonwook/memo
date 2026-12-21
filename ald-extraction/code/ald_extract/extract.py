@@ -16,7 +16,12 @@ SYSTEM = """당신은 ALD(원자층증착) 논문에서 실험 데이터를 추�
 4. 표에서 온 값은 source.method="table", ref에 "Table N". 본문 문장은 "text".
 5. 그림(Fig.)에서만 읽을 수 있는 값은 여기서 추출하지 않습니다 (별도 단계).
 6. 공정이 여러 개(온도·전구체 조건 다름)면 Process를 나누고 label로 구분합니다.
-7. 출력은 아래 JSON 스키마를 따르는 JSON 객체 하나뿐입니다. 설명 문장 금지."""
+7. growth_outcome: 성장하면 growth, 지연 후 성장하면 delayed, 일부 입자·적은 양만 생기면 partial, 보고된 cycle까지 증착이 없으면 none.
+   논문이 말하지 않으면 ""로 둡니다. 언급이 없는 것을 none으로 쓰지 마세요. adsorption_outcome도 같은 원칙입니다.
+8. smiles는 확실한 분자만 채우고, 모르면 ""로 둡니다. 기판과 박막은 SMILES로 쓰지 말고 substrate에 "SiO2, -OH terminated"처럼 표면 상태까지 글로 적습니다.
+9. 논문 안에서 값이 서로 다르거나 단위가 이상하면 고치지 말고 issues에 적습니다.
+10. figures는 []로 두고 review_status는 "unverified"로 둡니다. 그림은 별도 단계에서 채웁니다.
+11. 출력은 아래 JSON 스키마를 따르는 JSON 객체 하나뿐입니다. 설명 문장 금지."""
 
 
 def build_messages(paper: ParsedPaper) -> list[dict]:

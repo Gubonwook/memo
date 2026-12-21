@@ -1,0 +1,796 @@
+{
+  "$defs": {
+    "CoReactant": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "smiles": {
+          "default": "",
+          "title": "Smiles",
+          "type": "string"
+        },
+        "plasma": {
+          "default": false,
+          "title": "Plasma",
+          "type": "boolean"
+        },
+        "pulse_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pulse S"
+        },
+        "purge_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purge S"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "CoReactant",
+      "type": "object"
+    },
+    "DerivedValue": {
+      "description": "그림 점에서 계산한 값. 논문이 말한 값이 아니다.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "series": {
+          "title": "Series",
+          "type": "string"
+        },
+        "method": {
+          "default": "",
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit",
+        "series"
+      ],
+      "title": "DerivedValue",
+      "type": "object"
+    },
+    "FigureData": {
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "panel": {
+          "default": "",
+          "title": "Panel",
+          "type": "string"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "data",
+            "image",
+            "schematic",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "chart_type": {
+          "default": "",
+          "title": "Chart Type",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "caption": {
+          "default": "",
+          "title": "Caption",
+          "type": "string"
+        },
+        "x_label": {
+          "default": "",
+          "title": "X Label",
+          "type": "string"
+        },
+        "x_unit": {
+          "default": "",
+          "title": "X Unit",
+          "type": "string"
+        },
+        "x_scale": {
+          "default": "linear",
+          "enum": [
+            "linear",
+            "log",
+            "category"
+          ],
+          "title": "X Scale",
+          "type": "string"
+        },
+        "x_range": {
+          "items": {
+            "type": "number"
+          },
+          "title": "X Range",
+          "type": "array"
+        },
+        "y_label": {
+          "default": "",
+          "title": "Y Label",
+          "type": "string"
+        },
+        "y_unit": {
+          "default": "",
+          "title": "Y Unit",
+          "type": "string"
+        },
+        "y_scale": {
+          "default": "linear",
+          "enum": [
+            "linear",
+            "log",
+            "category"
+          ],
+          "title": "Y Scale",
+          "type": "string"
+        },
+        "y_range": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Y Range",
+          "type": "array"
+        },
+        "reading_method": {
+          "default": "",
+          "title": "Reading Method",
+          "type": "string"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/$defs/FigureSeries"
+          },
+          "title": "Series",
+          "type": "array"
+        },
+        "trend": {
+          "default": "",
+          "title": "Trend",
+          "type": "string"
+        },
+        "unreadable": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unreadable",
+          "type": "array"
+        },
+        "derived": {
+          "items": {
+            "$ref": "#/$defs/DerivedValue"
+          },
+          "title": "Derived",
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/$defs/TextLink"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "n_samples": {
+          "default": 0,
+          "title": "N Samples",
+          "type": "integer"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "FigureData",
+      "type": "object"
+    },
+    "FigurePoint": {
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "y_err": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Y Err"
+        },
+        "spread": {
+          "default": 0.0,
+          "title": "Spread",
+          "type": "number"
+        },
+        "n": {
+          "default": 1,
+          "title": "N",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "FigurePoint",
+      "type": "object"
+    },
+    "FigureSeries": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "condition": {
+          "default": "",
+          "title": "Condition",
+          "type": "string"
+        },
+        "marker": {
+          "default": "",
+          "title": "Marker",
+          "type": "string"
+        },
+        "y_offset": {
+          "default": 0.0,
+          "title": "Y Offset",
+          "type": "number"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/FigurePoint"
+          },
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "FigureSeries",
+      "type": "object"
+    },
+    "Measurement": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "default": "",
+          "title": "Unit",
+          "type": "string"
+        },
+        "condition": {
+          "default": "",
+          "title": "Condition",
+          "type": "string"
+        },
+        "method_of_measurement": {
+          "default": "",
+          "title": "Method Of Measurement",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "norm_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Norm Value"
+        },
+        "norm_unit": {
+          "default": "",
+          "title": "Norm Unit",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 1.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    },
+    "Precursor": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "smiles": {
+          "default": "",
+          "title": "Smiles",
+          "type": "string"
+        },
+        "role": {
+          "default": "metal",
+          "enum": [
+            "metal",
+            "ligand",
+            "other"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "pulse_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pulse S"
+        },
+        "purge_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purge S"
+        },
+        "source_temp_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Temp C"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Precursor",
+      "type": "object"
+    },
+    "Process": {
+      "properties": {
+        "label": {
+          "default": "P1",
+          "title": "Label",
+          "type": "string"
+        },
+        "material": {
+          "default": "",
+          "title": "Material",
+          "type": "string"
+        },
+        "precursors": {
+          "items": {
+            "$ref": "#/$defs/Precursor"
+          },
+          "title": "Precursors",
+          "type": "array"
+        },
+        "coreactants": {
+          "items": {
+            "$ref": "#/$defs/CoReactant"
+          },
+          "title": "Coreactants",
+          "type": "array"
+        },
+        "substrate": {
+          "default": "",
+          "title": "Substrate",
+          "type": "string"
+        },
+        "surface_treatment": {
+          "default": "",
+          "title": "Surface Treatment",
+          "type": "string"
+        },
+        "is_area_selective": {
+          "default": false,
+          "title": "Is Area Selective",
+          "type": "boolean"
+        },
+        "deposition_temp_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deposition Temp C"
+        },
+        "reactor_pressure_torr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reactor Pressure Torr"
+        },
+        "cycles": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cycles"
+        },
+        "growth_outcome": {
+          "default": "",
+          "enum": [
+            "",
+            "growth",
+            "delayed",
+            "partial",
+            "none"
+          ],
+          "title": "Growth Outcome",
+          "type": "string"
+        },
+        "adsorption_outcome": {
+          "default": "",
+          "enum": [
+            "",
+            "yes",
+            "partial",
+            "no"
+          ],
+          "title": "Adsorption Outcome",
+          "type": "string"
+        },
+        "supercycle": {
+          "default": "",
+          "title": "Supercycle",
+          "type": "string"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/$defs/Measurement"
+          },
+          "title": "Measurements",
+          "type": "array"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "title": "Process",
+      "type": "object"
+    },
+    "Source": {
+      "properties": {
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "quote": {
+          "default": "",
+          "title": "Quote",
+          "type": "string"
+        },
+        "method": {
+          "default": "text",
+          "enum": [
+            "text",
+            "table",
+            "figure",
+            "derived"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "ref": {
+          "default": "",
+          "title": "Ref",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "title": "Source",
+      "type": "object"
+    },
+    "TextLink": {
+      "description": "그림(패널)을 언급한 본문 문장.",
+      "properties": {
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "location": {
+          "default": "",
+          "title": "Location",
+          "type": "string"
+        },
+        "sentence": {
+          "default": "",
+          "title": "Sentence",
+          "type": "string"
+        },
+        "before": {
+          "default": "",
+          "title": "Before",
+          "type": "string"
+        },
+        "after": {
+          "default": "",
+          "title": "After",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/ValueCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        }
+      },
+      "title": "TextLink",
+      "type": "object"
+    },
+    "ValueCheck": {
+      "description": "본문 숫자와 그림 값의 대조. agrees가 아니면 check(사람 확인). 자동으로 '틀림' 판정은 하지 않는다.",
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "figure_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Figure Value"
+        },
+        "where": {
+          "default": "",
+          "title": "Where",
+          "type": "string"
+        },
+        "status": {
+          "default": "check",
+          "enum": [
+            "agrees",
+            "check"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "ValueCheck",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "paper_id": {
+      "title": "Paper Id",
+      "type": "string"
+    },
+    "title": {
+      "default": "",
+      "title": "Title",
+      "type": "string"
+    },
+    "doi": {
+      "default": "",
+      "title": "Doi",
+      "type": "string"
+    },
+    "url": {
+      "default": "",
+      "title": "Url",
+      "type": "string"
+    },
+    "license": {
+      "default": "",
+      "title": "License",
+      "type": "string"
+    },
+    "year": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Year"
+    },
+    "processes": {
+      "items": {
+        "$ref": "#/$defs/Process"
+      },
+      "title": "Processes",
+      "type": "array"
+    },
+    "figures": {
+      "items": {
+        "$ref": "#/$defs/FigureData"
+      },
+      "title": "Figures",
+      "type": "array"
+    },
+    "issues": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "review_status": {
+      "default": "unverified",
+      "enum": [
+        "unverified",
+        "ai_checked",
+        "human_verified"
+      ],
+      "title": "Review Status",
+      "type": "string"
+    },
+    "extractor": {
+      "default": "",
+      "title": "Extractor",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "0.2",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "paper_id"
+  ],
+  "title": "PaperRecord",
+  "type": "object"
+}

@@ -15,7 +15,8 @@ UNIT_RULES = {
     "temperature": {"°c": ("C", 1.0), "c": ("C", 1.0), "k": ("C", None)},
 }
 # 정규 단위 기준 허용 범위 (벗어나면 경고, 삭제하지 않음)
-RANGES = {"growth_per_cycle": (0.005, 1.0), "temperature": (-50.0, 1200.0), "thickness": (0.1, 5000.0)}
+RANGES = {"growth_per_cycle": (0.005, 1.0), "temperature": (-50.0, 1200.0), "thickness": (0.0, 5000.0),
+          "selectivity": (-1.0, 1.0)}
 
 
 def _ws(s: str) -> str:
@@ -108,7 +109,7 @@ def verify_record(rec: PaperRecord, paper: ParsedPaper) -> list[dict]:
                               "value": m.value, "unit": m.unit, "page": m.source.page,
                               "quote": m.source.quote, "flags": bad, "confidence": m.confidence})
     for f in rec.figures:
-        if f.flags:
+        if set(f.flags) - {"no_text_link"}:      # 언급 문장이 없는 것만으로는 검토 큐에 넣지 않는다
             queue.append({"paper_id": rec.paper_id, "figure": f.label, "page": f.page,
                           "flags": f.flags, "confidence": 0.5})
     return queue

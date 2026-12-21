@@ -1,0 +1,435 @@
+{
+ "paper_id": "nakatsubo2025-ru-tmm-cymene",
+ "title": "Small and Simple Molecular Structure Based Thermally Stable Ruthenium Precursor in Advancing Ruthenium ALD Process for Scaled Interconnect Metallization",
+ "doi": "10.1002/advs.202519209",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12884743/",
+ "license": "CC BY 4.0",
+ "year": 2025,
+ "processes": [
+  {
+   "label": "01",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(p-cymene)",
+     "smiles": "C=C([CH2-])[CH2-].Cc1ccc(C(C)C)cc1.[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiN",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 300.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.28,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "초록, Sec. 2.2, Fig. 1C",
+      "summary": ""
+     },
+     "norm_value": 0.128,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    },
+    {
+     "name": "nucleation_delay",
+     "value": 8.0,
+     "unit": "cycle",
+     "condition": "≈8",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "초록, Sec. 2.2, Fig. 1C",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    },
+    {
+     "name": "resistivity",
+     "value": 14.2,
+     "unit": "µΩ·cm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "초록, Sec. 2.2, Fig. 1C",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "비저항은 약 25 nm 막 기준"
+  },
+  {
+   "label": "02",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(p-cymene)",
+     "smiles": "C=C([CH2-])[CH2-].Cc1ccc(C(C)C)cc1.[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 300.0,
+   "reactor_pressure_torr": null,
+   "cycles": 1000,
+   "growth_outcome": "none",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [],
+   "notes": "본문 한 곳은 'almost no Ru'로 표현"
+  },
+  {
+   "label": "03",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(p-cymene)",
+     "smiles": "C=C([CH2-])[CH2-].Cc1ccc(C(C)C)cc1.[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Ru",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 300.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [],
+   "notes": ""
+  },
+  {
+   "label": "04",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(p-cymene)",
+     "smiles": "C=C([CH2-])[CH2-].Cc1ccc(C(C)C)cc1.[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiN",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 200.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 30.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 2.4, Fig. S10–S11",
+      "summary": ""
+     },
+     "norm_value": 30.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": "비저항 >100 µΩ·cm; 응축 영향 언급"
+  },
+  {
+   "label": "05",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(p-cymene)",
+     "smiles": "C=C([CH2-])[CH2-].Cc1ccc(C(C)C)cc1.[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiN",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 250.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 30.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 2.4, Fig. S10–S11",
+      "summary": ""
+     },
+     "norm_value": 30.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    },
+    {
+     "name": "resistivity",
+     "value": 22.0,
+     "unit": "µΩ·cm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 2.4, Fig. S10–S11",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "06",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(p-cymene)",
+     "smiles": "C=C([CH2-])[CH2-].Cc1ccc(C(C)C)cc1.[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiN",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 375.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 30.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 2.4, Fig. S10–S11",
+      "summary": ""
+     },
+     "norm_value": 30.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    },
+    {
+     "name": "resistivity",
+     "value": 12.3,
+     "unit": "µΩ·cm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 2.4, Fig. S10–S11",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "07",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(p-cymene)",
+     "smiles": "C=C([CH2-])[CH2-].Cc1ccc(C(C)C)cc1.[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiN",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 400.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 30.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 2.4, Fig. S10–S11",
+      "summary": ""
+     },
+     "norm_value": 30.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": "비저항 증가, 수치 없음; 분해 가능성 언급"
+  }
+ ],
+ "figures": [],
+ "issues": [
+  "300 °C 1000 cycles = 114 nm (캡션): GPC 1.28 Å이면 약 128 nm. 캡션의 기판도 불분명 → 114 nm는 넣지 않음",
+  "350 °C 막: 22 nm/300, 34 nm/500 cycles: 계산하면 약 0.7 Å/cycle로 300 °C보다 훨씬 낮음 → 넣지 않음. Fig. 1D 확인"
+ ],
+ "review_status": "ai_checked",
+ "extractor": "claude-opus-5-5",
+ "schema_version": "0.2"
+}

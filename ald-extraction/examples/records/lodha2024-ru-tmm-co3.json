@@ -1,0 +1,1163 @@
+{
+ "paper_id": "lodha2024-ru-tmm-co3",
+ "title": "Area-Selective Atomic Layer Deposition of Ru Using Carbonyl-Based Precursor and Oxygen Co-Reactant: Understanding Defect Formation Mechanisms",
+ "doi": "10.3390/nano14141212",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11280396",
+ "license": "CC BY 4.0",
+ "year": 2024,
+ "processes": [
+  {
+   "label": "01",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 180.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "delayed",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 0.5,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.1, Fig. 1",
+      "summary": ""
+     },
+     "norm_value": 0.05,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    },
+    {
+     "name": "nucleation_delay",
+     "value": 10.0,
+     "unit": "cycle",
+     "condition": "~10 (200 °C 미만)",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.1, Fig. 1",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "02",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 200.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.2,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.1, Fig. 1",
+      "summary": ""
+     },
+     "norm_value": 0.12,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "지연 값은 본문에 분명하지 않아 비움"
+  },
+  {
+   "label": "03",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": null,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 1.6,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.1, Fig. 1",
+      "summary": ""
+     },
+     "norm_value": 0.16000000000000003,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "비저항은 단위 의심으로 비움"
+  },
+  {
+   "label": "04",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 10,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 1.2,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "RBS",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.1",
+      "summary": ""
+     },
+     "norm_value": 1.2,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "05",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 30,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 5.1,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "RBS",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.1",
+      "summary": ""
+     },
+     "norm_value": 5.1,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "06",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 50,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 8.9,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "RBS",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.1",
+      "summary": ""
+     },
+     "norm_value": 8.9,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "07",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "FDTMS (1H,1H,2H,2H-perfluorodecyl trimethoxysilane)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 5,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "selectivity",
+     "value": 0.85,
+     "unit": "",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.2, Fig. 2a",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "Ru 11 s / O2 10 s"
+  },
+  {
+   "label": "08",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "FDTMS (1H,1H,2H,2H-perfluorodecyl trimethoxysilane)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 20,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "selectivity",
+     "value": 0.3,
+     "unit": "",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.2, Fig. 2a",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "Ru 11 s / O2 10 s"
+  },
+  {
+   "label": "09",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "FDTMS (1H,1H,2H,2H-perfluorodecyl trimethoxysilane)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 20,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "selectivity",
+     "value": 0.9,
+     "unit": "",
+     "condition": "하한값 (>)",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.2",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": "O2 1 s; 13과 같은 실험일 수 있음"
+  },
+  {
+   "label": "10",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "FDTMS (1H,1H,2H,2H-perfluorodecyl trimethoxysilane)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 20,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "selectivity",
+     "value": 0.9,
+     "unit": "",
+     "condition": "하한값 (>)",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.2",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": "O2 0.5 s"
+  },
+  {
+   "label": "11",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "TMODS (octadecyl trimethoxysilane) (용액)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 50,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "selectivity",
+     "value": 0.99,
+     "unit": "",
+     "condition": "하한값 (>)",
+     "method_of_measurement": "RBS / SEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.2, Fig. 4–6",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "Ru 5 s / O2 1 s"
+  },
+  {
+   "label": "12",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "TMOS (octyl trimethoxysilane) (액상)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 20,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "selectivity",
+     "value": 0.34,
+     "unit": "",
+     "condition": "",
+     "method_of_measurement": "RBS / SEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.2, Fig. 4–6",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "Ru 5 s / O2 1 s"
+  },
+  {
+   "label": "13",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "FDTMS (1H,1H,2H,2H-perfluorodecyl trimethoxysilane) (기상)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 20,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "selectivity",
+     "value": 0.95,
+     "unit": "",
+     "condition": "",
+     "method_of_measurement": "RBS / SEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.2, Fig. 4–6",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "Ru 5 s / O2 1 s"
+  },
+  {
+   "label": "14",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "TMOS (octyl trimethoxysilane) (기상)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 20,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "selectivity",
+     "value": 0.6,
+     "unit": "",
+     "condition": "",
+     "method_of_measurement": "RBS / SEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.2, Fig. 4–6",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "Ru 5 s / O2 1 s"
+  },
+  {
+   "label": "15",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "Si (native oxide)",
+   "surface_treatment": "DMA-TMS (dimethylamino trimethylsilane)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 20,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "selectivity",
+     "value": 0.9,
+     "unit": "",
+     "condition": "",
+     "method_of_measurement": "RBS / SEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.2, Fig. 4–6",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "Ru 5 s / O2 1 s; 결론부는 30 cycles로 적음"
+  },
+  {
+   "label": "16",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiN (blanket)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 40,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 4.6,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.3",
+      "summary": ""
+     },
+     "norm_value": 4.6,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "17",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiN (SiO2/TiN 패턴)",
+   "surface_treatment": "DMA-TMS (dimethylamino trimethylsilane)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 40,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 4.4,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "TEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.3, Fig. 7b",
+      "summary": ""
+     },
+     "norm_value": 4.4,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": []
+    }
+   ],
+   "notes": "±0.2 nm"
+  },
+  {
+   "label": "18",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (SiO2/TiN 패턴)",
+   "surface_treatment": "DMA-TMS (dimethylamino trimethylsilane)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 40,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [],
+   "notes": "SiO2 위 Ru 약 18 at.%"
+  },
+  {
+   "label": "19",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiN (SiO2/TiN 패턴)",
+   "surface_treatment": "DMA-TMS (dimethylamino trimethylsilane)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 40,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "10 cycle마다 재억제",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 3.4,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "TEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.3",
+      "summary": ""
+     },
+     "norm_value": 3.4,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": "±0.2 nm"
+  },
+  {
+   "label": "20",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (SiO2/TiN 패턴)",
+   "surface_treatment": "DMA-TMS (dimethylamino trimethylsilane)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 40,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "10 cycle마다 재억제",
+   "measurements": [],
+   "notes": "SiO2 위 Ru 약 8 at.%"
+  },
+  {
+   "label": "21",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "TiN (SiO2/TiN 패턴)",
+   "surface_treatment": "DMA-TMS (dimethylamino trimethylsilane)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 40,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "ALD + O2/Cl2 식각 7 s",
+   "measurements": [
+    {
+     "name": "thickness",
+     "value": 2.8,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "TEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3.3",
+      "summary": ""
+     },
+     "norm_value": 2.8,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": "±0.5 nm; 결론부는 ~2.7 nm"
+  },
+  {
+   "label": "22",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(TMM)(CO)3",
+     "smiles": "C=C([CH2-])[CH2-].[C-]#[O+].[C-]#[O+].[C-]#[O+].[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (SiO2/TiN 패턴)",
+   "surface_treatment": "DMA-TMS (dimethylamino trimethylsilane)",
+   "is_area_selective": true,
+   "deposition_temp_c": 220.0,
+   "reactor_pressure_torr": null,
+   "cycles": 40,
+   "growth_outcome": "partial",
+   "adsorption_outcome": "",
+   "supercycle": "ALD + O2/Cl2 식각 7 s",
+   "measurements": [],
+   "notes": "SiO2 위 Ru <2 at.%"
+  }
+ ],
+ "figures": [],
+ "issues": [
+  "비저항이 '4 ohm-cm'으로 적힘: 약 8 nm 금속막 값으로 비정상적으로 큼. 단위 오기 가능성 → 비저항 칸 비움. PDF 원문 확인",
+  "Table 1과 본문의 조건이 다름: 표: 200–260 °C, 지연 6 cycles. 본문: 180–220 °C, 200 °C 미만에서 약 10 → 본문 값 사용",
+  "1차 추출이 200 °C에도 지연 10을 넣음: 2차 대조에서 '200 °C 미만'으로 확인 → 200 °C 지연 값을 비움",
+  "TMOS 기상 처리의 결함 면적이 8.7%와 20% 초과로 엇갈림: 같은 논문 안의 서술이 충돌 → 결함 면적은 데이터에 넣지 않음"
+ ],
+ "review_status": "ai_checked",
+ "extractor": "claude-opus-5-5",
+ "schema_version": "0.2"
+}

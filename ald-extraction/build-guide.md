@@ -1,6 +1,6 @@
 # 구축 가이드: 자체 호스팅 LLM으로 바로 실행하기
 
-이 문서는 `code/` 폴더의 `ald_extract` 패키지(테스트 10개 통과)를 자체 호스팅 LLM·비전 모델에 연결해 돌리는 절차입니다. 테스트는 가짜 LLM과 합성 PDF로 로직만 검증했고, 실제 자체 호스팅 모델의 정확도는 아직 측정 전입니다.
+이 문서는 `code/` 폴더의 `ald_extract` 패키지(테스트 22개 통과)를 자체 호스팅 LLM·비전 모델에 연결해 돌리는 절차입니다. 테스트는 가짜 LLM과 합성 PDF로 로직만 검증했고, 실제 자체 호스팅 모델의 정확도는 아직 측정 전입니다.
 
 **GPU 없는 PC 기준입니다.** 키트는 순수 파이썬(CPU)과 API 호출만 쓰므로 GPU 없이 그대로 돕니다. 무거운 처리는 모두 LLM·비전 API가 하고, PC에서는 PDF 파싱과 검증만 합니다. GPU가 필요한 로컬 파서(PaddleOCR-VL, MinerU)는 쓰지 말고, 스캔본이 많을 때만 자체 호스팅 비전 모델로 페이지 이미지를 읽게 `parse_pdf`를 교체하세요. 대량 처리는 API 호출 수와 속도 제한이 병목이므로, 처음에는 `--no-figures`로 표·본문만 10편 돌려 시간과 호출량을 먼저 측정해 보길 권합니다.
 
@@ -17,7 +17,7 @@
 unzip ald_extract_kit.zip && cd ald_extract_kit
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q            # 외부 API 없이 10개 통과해야 정상
+pytest -q            # 외부 API 없이 22개 통과해야 정상
 ```
 
 ## 2. 환경 설정

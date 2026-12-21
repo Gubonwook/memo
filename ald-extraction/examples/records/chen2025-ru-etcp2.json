@@ -1,0 +1,165 @@
+{
+ "paper_id": "chen2025-ru-etcp2",
+ "title": "Atomic layer deposition of Ru in nanoTSV with high coverage and low resistivity",
+ "doi": "10.1039/d5na00051c",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12076079",
+ "license": "CC BY-NC 3.0",
+ "year": 2025,
+ "processes": [
+  {
+   "label": "01",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(EtCp)2",
+     "smiles": "CC[c-]1cccc1.CC[c-]1cccc1.[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (10 nm/Si)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 275.0,
+   "reactor_pressure_torr": null,
+   "cycles": 750,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 0.6,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "FESEM / 4-point probe",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3, Fig. 5–6",
+      "summary": ""
+     },
+     "norm_value": 0.06,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    },
+    {
+     "name": "thickness",
+     "value": 45.0,
+     "unit": "nm",
+     "condition": "",
+     "method_of_measurement": "FESEM / 4-point probe",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3, Fig. 5–6",
+      "summary": ""
+     },
+     "norm_value": 45.0,
+     "norm_unit": "nm",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    },
+    {
+     "name": "resistivity",
+     "value": 15.0,
+     "unit": "µΩ·cm",
+     "condition": "",
+     "method_of_measurement": "FESEM / 4-point probe",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3, Fig. 5–6",
+      "summary": ""
+     },
+     "norm_value": null,
+     "norm_unit": "",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": "Ru 2 s / O2 12 s. 지연 보고 없음"
+  },
+  {
+   "label": "02",
+   "material": "Ru",
+   "precursors": [
+    {
+     "name": "Ru(EtCp)2",
+     "smiles": "CC[c-]1cccc1.CC[c-]1cccc1.[Ru+2]",
+     "role": "metal",
+     "pulse_s": null,
+     "purge_s": null,
+     "source_temp_c": null
+    }
+   ],
+   "coreactants": [
+    {
+     "name": "O2",
+     "smiles": "O=O",
+     "plasma": false,
+     "pulse_s": null,
+     "purge_s": null
+    }
+   ],
+   "substrate": "SiO2 (10 nm/Si)",
+   "surface_treatment": "",
+   "is_area_selective": false,
+   "deposition_temp_c": 300.0,
+   "reactor_pressure_torr": null,
+   "cycles": 750,
+   "growth_outcome": "growth",
+   "adsorption_outcome": "",
+   "supercycle": "",
+   "measurements": [
+    {
+     "name": "growth_per_cycle",
+     "value": 0.6,
+     "unit": "Å/cycle",
+     "condition": "",
+     "method_of_measurement": "FESEM",
+     "source": {
+      "page": null,
+      "quote": "",
+      "method": "text",
+      "ref": "Sec. 3, Fig. 2a",
+      "summary": ""
+     },
+     "norm_value": 0.06,
+     "norm_unit": "nm/cycle",
+     "confidence": 1.0,
+     "flags": [
+      "read_once"
+     ]
+    }
+   ],
+   "notes": "Ru ≥3 s 포화값. 지연 보고 없음"
+  }
+ ],
+ "figures": [],
+ "issues": [],
+ "review_status": "ai_checked",
+ "extractor": "claude-opus-5-5",
+ "schema_version": "0.2"
+}
