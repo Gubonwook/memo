@@ -6,4 +6,10 @@ __pycache__/
 work/
 *.traj
 *.log
-
+*.pth
+*.pt
+*.ckpt
+*.pkl
+weights/
+.venv*/
+.ruff_cache/

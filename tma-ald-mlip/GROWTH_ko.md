@@ -1,0 +1,112 @@
+# TMA/H₂O Al₂O₃ 성장 모델
+
+이 코드는 수산화된 산화물 표면에서 **반응 규칙으로 생성물 후보를 만들고 SevenNet의 힘으로 구조를 완화**한다. 먼저 한 사이클에서 반응 수, 잔류 C, 재생 OH, 결합 구조를 확인한 뒤 사이클을 늘리는 편이 좋다. 기체 충돌과 전이상태는 생략한다. 온도는 MD에만 적용한다. 기체 압력이나 초 단위 노출 시간에 따른 반응 속도를 예측할 수 없다.
+
+## 1. 기존 SevenNet 환경에서 시작
+
+```bash
+git clone --single-branch --branch research/tma-h2o-growth \
+  https://github.com/Gubonwook/memo.git
+cd memo/tma-ald-mlip
+python -m pip install -e .
+tma-grow --help
+```
+
+설치된 SevenNet을 그대로 쓸 수 있다. 새 환경이라면 하드웨어에 맞는 PyTorch를 먼저 설치하고 `python -m pip install -e '.[sevennet,test]'`로 준비한다. 각 실행에는 새 출력 디렉터리를 쓴다.
+
+### 빠른 배치 검사
+
+```bash
+tma-grow examples/Al2O3/multi_oh.xyz --geometry-only \
+  --cycles 2 --seed 7 --out work/preview
+```
+
+252원자 예제는 기존 결정 슬랩 윗면의 Al 4개에 OH를 하나씩 두고 인접 표면 O 4개에 H를 더한 초기 구조다. 추가 조성은 물 4개와 같다. 78.46 Å²의 작은 셀에 초기 OH 후보가 8개 있다. 검증된 평형 피복률을 의미하지 않는다. 이 모드는 배치와 원자 수지만 확인하며 에너지 계산, 완화, MD를 모두 건너뛴다.
+
+### 실제 체크포인트와 내 슬랩 사용
+
+```bash
+# 아래 두 경로를 본인 파일로 변경한다.
+SLAB=/path/to/hydroxylated_slab.xyz
+MODEL=/path/to/checkpoint.pth
+
+tma-grow "$SLAB" --model "$MODEL" --device cuda \
+  --cycles 1 --seed 7 --fmax 0.05 --steps 600 \
+  --start-K 300 --end-K 473 --dt-fs 0.25 --ramp 200 --hold 200 \
+  --out work/first_cycle
+```
+
+- 멀티모달 모델이면 기존 계산과 같은 `--modal`을 추가한다. 예를 들어 Omni의 mpa 모드는 `--model 7net-omni --modal mpa`로 지정한다. 단일 모드 체크포인트에는 생략한다. 기존 `tma-ald` 명령과 별도의 계산기 설정이다.
+- 기존 `relax-refs` 출력인 `work/.../Al2O3/surface_oh_relaxed.xyz`도 읽을 수 있다. 원래 예제의 OH는 1개여서 다중 자리 경쟁은 따로 준비한 표면에서 확인한다.
+- ASE가 읽는 마지막 프레임을 사용한다. 셀과 원소, 좌표, FixAtoms가 담긴 extxyz를 권장한다. 대상은 Al/Si/O/H 및 표면 Al–CH₃다. 자유분자, 지지체와 분리된 조각, 다른 탄소종을 제거하거나 별도로 검토한다.
+- 성장 방향은 +z, 주기성은 xy다. POSCAR 등에서 셀을 확인하고 필요한 경우에만 `--xy-only`로 바꾼다. xy 셀의 두 수직 폭은 각각 7 Å 이상이어야 한다. z 좌표는 0 이상이고 상단까지 최소 2 Å를 남긴다. 장기 성장에는 처음부터 충분한 진공을 둔다.
+- 입력의 FixAtoms를 유지한다. 추가로 하부 3 Å를 고정하려면 `--fix-bottom 3`을 쓴다. 고정된 O 또는 H는 OH 반응 후보에서 빠진다. 단위는 Å, eV, fs, K다.
+- 구조를 이어가려면 성공한 사이클의 `final.xyz` 또는 마지막 MD 단계의 `checkpoint.xyz`를 새 입력으로 쓴다. 새 실행은 초기 완화와 TMA부터 시작하며 번호, 난수열, 누적량이 초기화된다. 반주기 중간에 중단된 계산의 정확한 재개 기능은 없다.
+
+## 2. 반응과 포화 판정
+
+| 단계 | 표면의 순반응 | 코드에서 바꾸는 원자 |
+|---|---|---|
+| TMA 단일 자리 | ≡M–OH + Al(CH₃)₃ → ≡M–O–Al(CH₃)₂ + CH₄ | H 1개를 빼고 Al(CH₃)₂ 추가 |
+| TMA 인접 두 자리 | 2 ≡M–OH + Al(CH₃)₃ → (≡M–O)₂AlCH₃ + 2 CH₄ | H 2개를 빼고 AlCH₃ 추가 |
+| 물 | ≡Al–CH₃ + H₂O → ≡Al–OH + CH₄ | 메틸기 하나를 OH로 치환 |
+| 선택적 축합 | 2 ≡Al–OH → ≡Al–O–Al≡ + H₂O | 서로 다른 Al의 말단 OH 두 개로 가교 O 형성 |
+
+여기서 M은 Al 또는 Si다. 퍼지는 생성물만 남기고 기체를 장부에 기록하는 방식이다. 각 배치에서 표면과 출입 기체를 합쳐 원소별 개수를 검사한다. 단일 자리만 반복하면 Al 하나당 O가 두 개씩 늘어날 수 있다. Al₂O₃ 조성을 강제하지 않으므로 실제 ΔO/ΔAl, 수소 잔류량, 가교 비율을 같이 확인한다.
+
+1. [pulses.py](src/ald_mlip/pulses.py)가 매 패스마다 xy 최소 이미지로 이웃을 찾는다. H를 가장 가까운 O/C에 하나씩 배정한다. O–H 1.23, C–H 1.30, Al–C 2.36, Al–O 2.35, Si–O 2.05 Å가 초기 판정값이다. 가장 높은 Al/Si에서 아래로 `--depth 3` Å 이내와 그 위를 탐색한다. 거친 막에서는 낮은 테라스가 빠질 수 있다.
+2. TMA는 O–O 거리 2.30~3.35 Å, 높이차 ≤1.5 Å인 OH 쌍을 `--pair-weight 0.5`의 확률로 후보에 포함하고 단일 자리보다 먼저 시도한다. 남은 자리는 무작위 순서로 방문한다. 이 값은 실제 두 자리 반응 분율과 다르다.
+3. 한 자리마다 최대 `--trials 12`개 방향을 검사한다. +z로 열린 공간과 새 원자들의 충돌을 확인한다. `--tma-probe 2.1`, `--water-probe 1.1` Å와 `--scale 0.88`은 조정 가능한 기하 파라미터다. 온전한 TMA의 접근 경로는 계산하지 않는다.
+4. [growth.py](src/ald_mlip/growth.py)가 성공한 배치를 [FIRE](src/ald_mlip/dynamics.py)로 완화하고 다시 자리를 찾는다. 물 반주기도 같은 절차로 진행한다. 미수렴, 구조 분리, 단일 Al에 결합한 CH₃로 해석할 수 없는 탄소가 생기면 중단한다. 거리 기반 판정이므로 실패 구조도 직접 확인한다.
+5. `--condense`는 기본 0이다. 0보다 크게 설정하면 물 반주기 후 가까운 말단 OH 쌍에 한 번씩 축합을 시도한다. O–O <3.3 Å, Al–Al 2.7~3.5 Å이고 한 Al은 한 번만 참여한다. 온도 의존 장벽을 모르는 상태에서 가교 효과를 비교하는 옵션이다.
+6. 각 사이클에서 속도를 새로 뽑고 Langevin MD로 설정 온도를 올린 뒤 유지하고 다시 완화한다. 기본 200+200 스텝은 총 100 fs로 실행 확인용이다. `--ramp 0`은 유지 구간까지 생략한다. 등온 비교는 시작과 끝 온도를 같게 둔다.
+
+| summary.csv의 stop | 해석 |
+|---|---|
+| no_candidates | 현재 탐색 범위와 결합 기준에 맞는 후보 소진 |
+| no_fit | 연속 빈 패스 수가 `--patience`에 도달. 기본 2회 |
+| sweep_limit | 최대 탐색 횟수 `--sweeps`에 도달. 기본 6회 |
+| event_cap | 허용한 `--max-tma` 또는 `--max-water` 반응 수에 도달 |
+
+어느 종료 조건도 실험적 포화를 보장하지 않는다. 특히 메틸기가 남는 경우 탐색 깊이와 입체 차단, 의도한 물 반응 상한을 구분한다.
+
+## 3. 분석과 검증
+
+- `settings.json`에 인자와 패키지 버전, `summary.csv`에 단계별 반응 수, CH₄, 축합수, OH 후보 밀도, 메틸기, 총 C, 누적 Al, 직전 단계 대비 질량 변화와 슬랩 에너지가 저장된다. 조성이 다른 슬랩의 에너지 차이만으로 반응 에너지를 비교할 수 없다.
+- `cycle_Al_equiv_A`는 이번 사이클의 추가 Al 수 × 50.980 × 1.66054 / (셀 면적[Å²] × 가정 밀도[g/cm³])다. 밀도 기본값은 3.0이다. 같은 사이클의 행들은 같은 Al 기여분을 포함하므로 마지막 행만 쓴다. `cumulative_Al_equiv_A`는 전체 누적값이다. 두 값 모두 화학량론적 Al₂O₃ 환산 두께이며 실제 표면 높이나 검증된 GPC와 다르다.
+- `0001_TMA/pass_01/events.json`의 인덱스는 해당 패스 **반응 전** 0부터 시작하는 원자 순서다. 첫 패스는 이전 단계 체크포인트를 기준으로 한다. `initial.xyz`는 이미 생성물을 놓은 구조다. `final.xyz`는 완화 후 구조다. `fire.log`, `relax.json`, `0001_MD/temperature.csv`, `md.xyz`에서 수렴과 온도 이력을 확인한다.
+- 한 모델 내에서 단일·이중 교환, 메틸기 가수분해의 대표 구조를 뽑아 DFT와 힘 및 균형 반응 에너지를 대조한다. 예를 들어 TMA 반응은 E(생성 표면) + n E(CH₄) − E(초기 표면) − E(TMA)이며 n은 1 또는 2다. 반응 속도가 필요하면 장벽과 노출량을 별도로 보정해야 한다.
+- 초기 OH 밀도, 셀 면적, 난수 시드, `--depth`, `--pair-weight`, `--scale`에 따른 민감도를 먼저 확인한다. 그 다음 동일한 표면에서 물 반응 상한을 바꾸며 잔류 C를 비교한다.
+
+## 4. 재현용 점검
+
+```bash
+python -m pytest -q
+OMP_NUM_THREADS=2 tma-grow examples/Al2O3/frozen_layer_test.xyz \
+  --model 7net-0 --fmax 0.08 --device cpu --ramp 10 --hold 10 --out work/smoke_al
+OMP_NUM_THREADS=2 tma-grow examples/SiO2/isolated_silanol_test.xyz \
+  --model 7net-0 --fmax 0.08 --device cpu --ramp 5 --hold 5 --out work/smoke_si
+```
+
+두 작은 구조는 실행 점검 전용이다. 첫 번째는 32원자로 절단하고 대부분을 고정한 알루미나 층이고, 두 번째는 9원자 Si(OH)₄의 OH 한 개만 열어 둔 구조다. 실제 막의 안정성이나 성장률 평가에는 충분한 두께의 표면과 검증된 체크포인트가 필요하다.
+
+### CPU 실행 예시
+
+SevenNet 0.13.0의 7net-0, ASE 3.30.0, PyTorch 2.8.0+cpu, seed 7을 사용했다. 32원자 예제에서 관찰한 한 사이클의 수지는 다음과 같다.
+
+| 단계 | 반응 수 | 배출 CH₄ | 반응 후보 OH | 잔류 C | 완화 후 최대 힘 (eV/Å) |
+|---|---:|---:|---:|---:|---:|
+| 시작 | 0 | 0 | 4 | 0 | 0.074 |
+| TMA | 3 | 3 | 1 | 6 | 0.071 |
+| H₂O | 6 | 6 | 7 | 0 | 0.076 |
+| MD 후 재완화 | 0 | 0 | 7 | 0 | 0.061 |
+
+여기서는 단일 자리 교환만 일어나 Al 3개에 O 6개가 추가됐다. 이 결과만으로 Al₂O₃ 조성이나 장기 성장률을 주장할 수 없다. MD 20스텝은 5 fs이며 마지막 순간 온도는 약 256 K였다. 설정값 473 K에서의 평형 상태로 해석할 수 없다. 별도의 Si(OH)₄ 입력에서는 위 명령에 `--cycles 2`를 추가해 두 사이클이 끝나는 것을 확인했다.
+
+## 참고 문헌
+
+- [Weckman & Laasonen, PCCP 17, 17322 (2015)](https://doi.org/10.1039/C5CP01912E) — 수산화 알루미나에서 TMA 교환과 물 반응 경로
+- [Puurunen, Applied Surface Science 245, 6 (2005)](https://doi.org/10.1016/j.apsusc.2004.10.003) — OH 밀도, 메틸기 입체 차단과 성장량
+- [SevenNet ASE 계산기](https://sevennet.readthedocs.io/en/stable/user_guide/ase_calculator.html)
+
+거리 기준과 배치 확률, 탐색 횟수는 이 구현의 초기 설정이다. 문헌에서 해당 값들의 정량적 타당성을 검증한 것으로 해석하지 않는다.

@@ -1,3 +1,16 @@
+# TMA/H₂O Al₂O₃ growth with SevenNet and ASE
+
+**[성장 모델 실행법과 검증 범위](GROWTH_ko.md)** · [cycle driver](src/ald_mlip/growth.py) · [surface reactions](src/ald_mlip/pulses.py) · [relaxation and MD](src/ald_mlip/dynamics.py)
+
+Use `tma-grow` for repeated pulses on a hydroxylated slab. Geometric rules generate ligand-exchange products. SevenNet provides forces for relaxation and post-water MD. Start with a geometry check from this directory.
+
+```bash
+python -m pip install -e .
+tma-grow examples/Al2O3/multi_oh.xyz --geometry-only --cycles 2 --out work/preview
+```
+
+The earlier `tma-ald` single-site workflow is documented below. For growth, use the multi-OH input or your own relaxed slab.
+
 # TMA adsorption / first ligand exchange on Al₂O₃ and SiO₂ — MLIP starter workflow
 
 > **Research prototype, NOT a DFT-validated ALD reaction data set.** The committed `.xyz`
@@ -172,4 +185,3 @@ python -m pytest -q
   [ORB calculator](https://github.com/orbital-materials/orb-models/blob/main/README.md),
   [ASE optimization](https://ase.gitlab.io/ase/ase/optimize.html).
 - [Matbench Discovery](https://github.com/janosh/matbench-discovery).
-
