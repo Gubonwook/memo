@@ -7,9 +7,11 @@ from dataclasses import dataclass
 
 import numpy as np
 from ase import Atoms
-from ase.constraints import FixAtoms
 from ase.geometry import find_mic
 from ase.neighborlist import neighbor_list
+
+from .process import SiteFilter
+from .slab import fixed, validate_slab
 
 UP = np.array([0.0, 0.0, 1.0])
 BONDS = {
@@ -26,24 +28,8 @@ GAS = {
 }
 
 
-def fixed(a):
-    if any(not isinstance(c, FixAtoms) for c in a.constraints):
-        raise ValueError("Only ASE FixAtoms constraints are supported")
-    return {int(i) for c in a.constraints for i in c.get_indices()}
-
-
 def validate(a):
-    if not np.isfinite(a.positions).all() or not np.isfinite(a.cell.array).all():
-        raise ValueError("Non-finite geometry")
-    if not np.array_equal(a.pbc, [True, True, False]) or not np.allclose(
-        a.cell[:2, 2], 0
-    ):
-        raise ValueError("Use a +z slab, xy periodic only, a and b in xy")
-    area = np.linalg.norm(np.cross(*a.cell[:2]))
-    if area < 7 * max(a.cell.lengths()[:2]) or a.cell[2, 2] <= 0:
-        raise ValueError(
-            "Use a wider cell (both lateral heights >= 7 Å) and positive c_z"
-        )
+    validate_slab(a)
     if not set(a.symbols) <= {"Al", "Si", "O", "H", "C"} or not set(a.symbols) & {
         "Al",
         "Si",
@@ -51,12 +37,6 @@ def validate(a):
         raise ValueError(
             "Expected an Al/Si oxide slab with O/H and optional methyl groups"
         )
-    if len(fixed(a)) == len(a):
-        raise ValueError("All atoms are fixed")
-    if np.min(a.positions[:, 2]) < 0 or np.max(a.positions[:, 2]) > a.cell[2, 2] - 2:
-        raise ValueError("Center slab and increase vacuum above the growth front")
-    if len(neighbor_list("i", a, 0.57)):
-        raise ValueError("Overlapping atoms (<0.57 Å)")
 
 
 def sites(a, depth):
@@ -182,7 +162,7 @@ def close_pairs(a, mapping, cutoff):
     return sorted({(ids[i], ids[j]) for i, j in zip(ii, jj) if i < j})
 
 
-def sweep(a, kind, rules, rng, budget=None):
+def sweep(a, kind, rules, rng, budget=None, *, allow: SiteFilter | None = None):
     """One randomized pass. IDs refer to input order until compacted at return."""
     oh, me = sites(a, rules.depth)
     group = oh if kind == "TMA" else me
@@ -203,7 +183,7 @@ def sweep(a, kind, rules, rng, budget=None):
     b = a.copy()
     deleted = set()
     events = []
-    blocked = 0
+    blocked = excluded = 0
     for ids in tasks:
         if budget is not None and len(events) >= budget:
             break
@@ -215,6 +195,9 @@ def sweep(a, kind, rules, rng, budget=None):
             remove = {i, *me[i][1]}
             probe = rules.water_probe
         if remove & deleted:
+            continue
+        if allow is not None and not allow(a, ids):
+            excluded += 1
             continue
         keep = np.ones(len(b), bool)
         keep[list(deleted | remove)] = False
@@ -237,12 +220,13 @@ def sweep(a, kind, rules, rng, budget=None):
     return b, {
         "sites_before": len(group),
         "blocked": blocked,
+        **({"excluded": excluded} if allow is not None else {}),
         "events": events,
         "ch4": methane,
     }
 
 
-def condense(a, rules, rng, weight):
+def condense(a, rules, rng, weight, *, allow: SiteFilter | None = None):
     """Optional terminal Al–OH pair -> Al–O–Al + H2O. One pass, no rates."""
     oh, _ = sites(a, rules.depth)
     anchors = defaultdict(set)
@@ -258,6 +242,8 @@ def condense(a, rules, rng, weight):
     for i, j in pairs:
         x, y = terminal[i], terminal[j]
         if x == y or {x, y} & used or a.symbols[x] != "Al" or a.symbols[y] != "Al":
+            continue
+        if allow is not None and not allow(a, (i, j)):
             continue
         v = a.get_distance(x, y, vector=True, mic=True)
         if not 2.7 <= np.linalg.norm(v) <= 3.5 or rng.random() >= weight:

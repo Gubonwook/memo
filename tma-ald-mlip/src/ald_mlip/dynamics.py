@@ -8,10 +8,8 @@ from ase.io import write
 from ase.md.langevin import Langevin
 from ase.optimize import FIRE
 
-from .pulses import validate
 
-
-def relax(a, calc, folder, fmax, steps):
+def relax(a, calc, folder, fmax, steps, *, validate=None):
     a.calc = calc
     if calc is None:
         return {}
@@ -22,11 +20,12 @@ def relax(a, calc, folder, fmax, steps):
     if not ok or not np.isfinite([force, energy]).all() or force > fmax:
         write(folder / "unconverged.xyz", a, format="extxyz", write_results=False)
         raise RuntimeError(f"Relaxation failed in {folder} (Fmax={force:.4f} eV/Å)")
-    validate(a)
+    if validate is not None:
+        validate(a)
     return {"energy_eV": energy, "fmax_eV_A": force, "steps": opt.nsteps}
 
 
-def ramp(a, folder, rng, start, end, dt, nsteps, hold):
+def ramp(a, folder, rng, start, end, dt, nsteps, hold, *, validate=None):
     if a.calc is None or nsteps == 0:
         return {}
     # Maxwellian components. ASE clears momenta for FixAtoms.
@@ -52,7 +51,8 @@ def ramp(a, folder, rng, start, end, dt, nsteps, hold):
                 raise RuntimeError(f"Unstable MD in {folder}, step {step}")
             print(step, target, temp, energy, sep=",", file=out)
             if step % 10 == 0 or step == nsteps + hold:
-                validate(a)
+                if validate is not None:
+                    validate(a)
                 write(
                     folder / "md.xyz",
                     a,

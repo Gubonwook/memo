@@ -1,6 +1,6 @@
 # TMA/H₂O Al₂O₃ growth with SevenNet and ASE
 
-**[성장 모델 실행법과 검증 범위](GROWTH_ko.md)** · [cycle driver](src/ald_mlip/growth.py) · [surface reactions](src/ald_mlip/pulses.py) · [relaxation and MD](src/ald_mlip/dynamics.py)
+**[성장 모델 실행법과 검증 범위](GROWTH_ko.md)** · [확장 방법](GROWTH_ko.md#extensions) · [cycle driver](src/ald_mlip/engine.py) · [TMA/H₂O](src/ald_mlip/tma_water.py) · [surface reactions](src/ald_mlip/pulses.py) · [relaxation and MD](src/ald_mlip/dynamics.py)
 
 Use `tma-grow` for repeated pulses on a hydroxylated slab. Geometric rules generate ligand-exchange products. SevenNet provides forces for relaxation and post-water MD. Start with a geometry check from this directory.
 

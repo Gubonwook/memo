@@ -57,7 +57,7 @@ tma-grow "$SLAB" --model "$MODEL" --device cuda \
 1. [pulses.py](src/ald_mlip/pulses.py)가 매 패스마다 xy 최소 이미지로 이웃을 찾는다. H를 가장 가까운 O/C에 하나씩 배정한다. O–H 1.23, C–H 1.30, Al–C 2.36, Al–O 2.35, Si–O 2.05 Å가 초기 판정값이다. 가장 높은 Al/Si에서 아래로 `--depth 3` Å 이내와 그 위를 탐색한다. 거친 막에서는 낮은 테라스가 빠질 수 있다.
 2. TMA는 O–O 거리 2.30~3.35 Å, 높이차 ≤1.5 Å인 OH 쌍을 `--pair-weight 0.5`의 확률로 후보에 포함하고 단일 자리보다 먼저 시도한다. 남은 자리는 무작위 순서로 방문한다. 이 값은 실제 두 자리 반응 분율과 다르다.
 3. 한 자리마다 최대 `--trials 12`개 방향을 검사한다. +z로 열린 공간과 새 원자들의 충돌을 확인한다. `--tma-probe 2.1`, `--water-probe 1.1` Å와 `--scale 0.88`은 조정 가능한 기하 파라미터다. 온전한 TMA의 접근 경로는 계산하지 않는다.
-4. [growth.py](src/ald_mlip/growth.py)가 성공한 배치를 [FIRE](src/ald_mlip/dynamics.py)로 완화하고 다시 자리를 찾는다. 물 반주기도 같은 절차로 진행한다. 미수렴, 구조 분리, 단일 Al에 결합한 CH₃로 해석할 수 없는 탄소가 생기면 중단한다. 거리 기반 판정이므로 실패 구조도 직접 확인한다.
+4. [engine.py](src/ald_mlip/engine.py)가 성공한 배치를 [FIRE](src/ald_mlip/dynamics.py)로 완화하고 다시 자리를 찾는다. 물 반주기도 같은 절차로 진행한다. 미수렴, 구조 분리, 단일 Al에 결합한 CH₃로 해석할 수 없는 탄소가 생기면 중단한다. 거리 기반 판정이므로 실패 구조도 직접 확인한다.
 5. `--condense`는 기본 0이다. 0보다 크게 설정하면 물 반주기 후 가까운 말단 OH 쌍에 한 번씩 축합을 시도한다. O–O <3.3 Å, Al–Al 2.7~3.5 Å이고 한 Al은 한 번만 참여한다. 온도 의존 장벽을 모르는 상태에서 가교 효과를 비교하는 옵션이다.
 6. 각 사이클에서 속도를 새로 뽑고 Langevin MD로 설정 온도를 올린 뒤 유지하고 다시 완화한다. 기본 200+200 스텝은 총 100 fs로 실행 확인용이다. `--ramp 0`은 유지 구간까지 생략한다. 등온 비교는 시작과 끝 온도를 같게 둔다.
 
@@ -102,6 +102,56 @@ SevenNet 0.13.0의 7net-0, ASE 3.30.0, PyTorch 2.8.0+cpu, seed 7을 사용했다
 | MD 후 재완화 | 0 | 0 | 7 | 0 | 0.061 |
 
 여기서는 단일 자리 교환만 일어나 Al 3개에 O 6개가 추가됐다. 이 결과만으로 Al₂O₃ 조성이나 장기 성장률을 주장할 수 없다. MD 20스텝은 5 fs이며 마지막 순간 온도는 약 256 K였다. 설정값 473 K에서의 평형 상태로 해석할 수 없다. 별도의 Si(OH)₄ 입력에서는 위 명령에 `--cycles 2`를 추가해 두 사이클이 끝나는 것을 확인했다.
+
+<a id="extensions"></a>
+
+## 5. 이후 공정과 영역별 분석을 추가할 때
+
+현재 실행 대상은 **TMA/H₂O 기반 Al₂O₃**다. Hf 전구체의 반응 경로나 ASD 억제제의 특성은 가정하지 않았다. 기존 `tma-grow` 명령은 별도 설정 없이 그대로 동작한다.
+
+| 변경할 내용 | 수정하거나 참고할 파일 |
+|---|---|
+| 공통 단계 반복, 종료, 체크포인트, CSV 기록 | [engine.py](src/ald_mlip/engine.py) |
+| 공정별 단계와 분석을 연결하는 Python 인터페이스 | [process.py](src/ald_mlip/process.py)의 `Process`, `Step`, `Study` |
+| TMA와 물의 반응 순서, 원자 수지, Al 환산 두께 | [tma_water.py](src/ald_mlip/tma_water.py) |
+| TMA 반응 자리, 기하 구조, 입체 차단 | [pulses.py](src/ald_mlip/pulses.py) |
+| 공통 슬랩 검사와 고정 원자 | [slab.py](src/ald_mlip/slab.py) |
+| 힘 계산에 따른 완화와 MD | [dynamics.py](src/ald_mlip/dynamics.py) |
+
+### 새 물질을 추가할 때
+
+`Process` 인터페이스에 맞는 구현을 작성하고 `run(cfg, process=my_process)`로 전달한다. 기존 명령행은 TMA 전용이다. 공정에 따라 `steps(cycle)`에서 서로 다른 단계 목록을 돌려줄 수 있다. 각 단계 이름은 사이클 안에서 고유해야 하고 `start`와 `MD`는 공통 단계로 예약한다.
+
+- `validate`는 입력과 MD 중의 기하 검사를 맡고, `audit`은 완화한 구조의 결합을 확인한다. `check_start`에서 첫 반응의 전제 조건을 확인한다.
+- `propose`는 원본을 유지하고 새 구조와 반응 기록을 반환한다. 기록의 `sites_before`와 `events`가 반복 종료에 쓰인다. 반응 수 상한과 선택적인 자리 필터를 적용한다. `verify`는 단계 전후 원소 수지를 검사한다.
+- `metrics`는 초기 구조, 사이클 시작 구조, 현재 구조와 단계별 사건을 받아 공정별 출력 열을 정의한다. 새 공정에는 전구체·리간드별 결합 판정과 부산물, 화학량론, 두께 환산 근거가 각각 필요하다. HfO₂ 적용 전에는 해당 계에 대한 별도 검증이 필요하다.
+
+### 영역별 실험을 추가할 때
+
+`Study.allow`는 후보가 반응을 시도하기 전에, `Study.observe`는 각 단계의 구조가 저장된 뒤 호출된다. 다음 예시는 extxyz에 직접 부여한 정수 배열 `blocked`를 읽는 연결 예시다. 배열이 없으면 기본 동작과 같다. 이 배열은 OH의 O 원자에 1을 표시하며, 실제 억제제 반응이나 선택성 예측은 포함하지 않는다.
+
+```python
+from ald_mlip.growth import parse, run
+from ald_mlip.process import Study
+
+class SiteStudy(Study):
+    def allow(self, cycle, phase, atoms, ids):
+        mask = atoms.arrays.get("blocked")
+        if phase != "TMA" or mask is None:
+            return True
+        return all(mask[i] == 0 for i in ids)
+
+    def observe(self, atoms, row, folder):
+        (folder / "formula.txt").write_text(atoms.get_chemical_formula())
+
+cfg = parse(["examples/Al2O3/multi_oh.xyz", "--geometry-only",
+             "--out", "work/site_check"])
+run(cfg, study=SiteStudy())
+```
+
+`allow`는 전달받은 구조를 수정하지 않아야 한다. `ids`는 패스 직전의 인덱스다. 두 자리 반응은 두 O를 한 번에 넘긴다. 원자 삭제로 인덱스가 바뀌므로 첫 프레임의 번호를 영구적인 영역 표지로 쓰지 않는다. `observe`는 독립적인 구조와 결과 행 사본을 받는다. 초기 자리 차단과 새로 생긴 막 위의 반응을 구분하고, 이동하는 원자와 고정된 공간 영역 중 어느 쪽을 추적할지 명시해야 한다. 자리 필터 자체로 억제제의 입체 구조나 탈착을 재현할 수는 없다.
+
+[확장 테스트](tests/test_extensions.py)는 기본 계산의 재현성, 두 자리 필터, 단계별 관측과 공정 교체를 확인한다.
 
 ## 참고 문헌
 
