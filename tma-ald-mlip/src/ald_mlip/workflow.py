@@ -29,7 +29,7 @@ def load_xyz(path: Path) -> Atoms:
 
 def generate_inputs(dest: Path, *, repeat: int = 2) -> dict:
     dest.mkdir(parents=True, exist_ok=True)
-    manifest = {"surface_model": "single OH on cleaved crystalline alpha surface",
+    manifest = {"surface_model": "one dissociated H2O on cleaved crystalline alpha surface",
                 "status": "unrelaxed initial guesses; NOT validated DFT structures",
                 "repeat_xy": [repeat, repeat], "materials": {}}
     for material in MATERIALS:
@@ -51,6 +51,8 @@ def generate_inputs(dest: Path, *, repeat: int = 2) -> dict:
             "oh_o_index": hydroxylated.info["oh_o_index"],
             "oh_h_index": hydroxylated.info["oh_h_index"],
             "oh_anchor_index": hydroxylated.info["oh_anchor_index"],
+            "partner_o_index": hydroxylated.info["partner_o_index"],
+            "partner_h_index": hydroxylated.info["partner_h_index"],
             "surface_formula": hydroxylated.get_chemical_formula(),
         }
     write_xyz(dest / "gas" / "tma_initial.xyz", build_tma())

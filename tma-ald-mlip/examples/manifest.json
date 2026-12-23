@@ -1,5 +1,5 @@
 {
-  "surface_model": "single OH on cleaved crystalline alpha surface",
+  "surface_model": "one dissociated H2O on cleaved crystalline alpha surface",
   "status": "unrelaxed initial guesses; NOT validated DFT structures",
   "repeat_xy": [
     2,
@@ -8,19 +8,23 @@
   "materials": {
     "Al2O3": {
       "pristine_atoms": 240,
-      "hydroxylated_atoms": 242,
-      "oh_o_index": 240,
-      "oh_h_index": 241,
+      "hydroxylated_atoms": 243,
+      "oh_o_index": 241,
+      "oh_h_index": 242,
       "oh_anchor_index": 98,
-      "surface_formula": "HAl96O145"
+      "partner_o_index": 117,
+      "partner_h_index": 240,
+      "surface_formula": "H2Al96O145"
     },
     "SiO2": {
       "pristine_atoms": 108,
-      "hydroxylated_atoms": 110,
-      "oh_o_index": 108,
-      "oh_h_index": 109,
+      "hydroxylated_atoms": 111,
+      "oh_o_index": 109,
+      "oh_h_index": 110,
       "oh_anchor_index": 100,
-      "surface_formula": "HO73Si36"
+      "partner_o_index": 102,
+      "partner_h_index": 108,
+      "surface_formula": "H2O73Si36"
     }
   }
 }

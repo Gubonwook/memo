@@ -1,5 +1,5 @@
-123
-Lattice="9.826 0.0 6.016689724210946e-16 -4.912999999999999 8.509565617585896 6.016689724210946e-16 0.0 0.0 37.8329" Properties=species:S:1:pos:R:3:move_mask:L:1 material=SiO2 surface="alpha crystal (001), idealized" status=UNRELAXED warning="single OH only; other dangling bonds may remain" oh_o_index=108 oh_h_index=109 oh_anchor_index=100 termination="one top-surface Al/Si atom capped by terminal OH" state=TMA_adduct pbc="T T F"
+124
+Lattice="9.826 0.0 6.016689724210946e-16 -4.912999999999999 8.509565617585896 6.016689724210946e-16 0.0 0.0 37.8329" Properties=species:S:1:pos:R:3:move_mask:L:1 material=SiO2 surface="alpha crystal (001), idealized" status=UNRELAXED warning="unrelaxed water pair; other dangling bonds may remain" oh_o_index=109 oh_h_index=110 oh_anchor_index=100 partner_o_index=102 partner_h_index=108 termination="dissociated H2O on a surface cation and lattice O" state=TMA_adduct pbc="T T F"
 Si      -1.30219065       2.25546037      13.99147575  F
 Si       1.15430935       1.99932244      15.79304241  T
 Si       2.60438130       0.00000000      12.18990908  F
@@ -108,6 +108,7 @@ O        5.99263175       5.39208625      23.64138744  T
 O        4.61650045       6.74851101      25.44295411  T
 O        4.12986780       4.87853397      21.83982077  T
 O        1.67336780       7.88581446      24.15879739  T
+H        1.45090172       5.89938140      26.62671005  T
 O        3.61080935       6.25410525      28.23244241  T
 H        3.61080935       6.25410525      29.21244241  T
 Al       3.61080935       6.25410525      30.88244241  T

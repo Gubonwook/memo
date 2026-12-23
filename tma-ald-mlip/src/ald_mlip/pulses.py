@@ -10,6 +10,7 @@ from ase import Atoms
 from ase.geometry import find_mic
 from ase.neighborlist import neighbor_list
 
+from .opening import candidates, try_open
 from .process import SiteFilter
 from .slab import fixed, validate_slab
 
@@ -20,6 +21,7 @@ BONDS = {
     ("Al", "C"): 2.36,
     ("Al", "O"): 2.35,
     ("Si", "O"): 2.05,
+    ("Si", "C"): 2.10,
 }
 GAS = {
     "TMA": Counter(Al=1, C=3, H=9),
@@ -39,31 +41,79 @@ def validate(a):
         )
 
 
-def sites(a, depth):
-    """Assign H to its closest O/C only. Ignore H2O and ambiguous Al-CH3."""
+@dataclass
+class Inventory:
+    """Chemical assignments before geometric or FixAtoms filtering."""
+
+    oh: dict
+    methyl: dict
+    silicon_methyl: dict
+    bridges: dict
+    near: dict
+    locked: set
+
+
+def inventory(a):
     near = defaultdict(lambda: defaultdict(set))
     owner = {}
     ii, jj, dd = neighbor_list("ijd", a, BONDS)
     for i, j, d in zip(ii.tolist(), jj.tolist(), dd.tolist()):
         if a.symbols[i] == "H":
-            if i not in owner or d < owner[i][0]:
-                owner[i] = (d, j)
+            owner[i] = min(owner.get(i, (np.inf, -1)), (d, j))
         elif a.symbols[j] != "H":
             near[i][a.symbols[j]].add(j)
     for h, (_, j) in owner.items():
         near[j]["H"].add(h)
-    locked = fixed(a)
-    z = a.positions[:, 2]
-    floor = z[np.isin(a.numbers, [13, 14])].max() - depth
-    oh, me = {}, {}
+    oh, me, si, bridges = {}, {}, {}, {}
     for i, n in sorted(near.items()):
-        if z[i] < floor or i in locked or n["H"] & locked:
-            continue
         if a.symbols[i] == "O" and len(n["H"]) == 1 and (n["Al"] or n["Si"]):
             oh[i] = next(iter(n["H"]))
-        if a.symbols[i] == "C" and len(n["H"]) == 3 and len(n["Al"]) == 1:
-            me[i] = (next(iter(n["Al"])), sorted(n["H"]))
+        if a.symbols[i] != "C" or len(n["H"]) != 3:
+            continue
+        anchors = sorted(
+            n["Al"] | n["Si"], key=lambda j: (a.get_distance(i, j, mic=True), j)
+        )
+        if not anchors:
+            continue
+        # Preserve all contacts, but hydrolyse a ligand only once.
+        target = si if a.symbols[anchors[0]] == "Si" else me
+        target[i] = (anchors[0], sorted(n["H"]))
+        if len(n["Al"]) >= 2:
+            bridges[i] = tuple(j for j in anchors if j in n["Al"])
+    return Inventory(oh, me, si, bridges, near, fixed(a))
+
+
+def open_above(a, i, ignore, radius):
+    """Periodic vertical clearance from a site, excluding its own ligand H."""
+    delta = a.positions - a.positions[i]
+    mask = delta[:, 2] > 0.45
+    mask[list(ignore)] = False
+    if not mask.any():
+        return True
+    above = delta[mask]
+    above[:, 2] = 0
+    return bool(find_mic(above, a.cell, a.pbc)[1].min() >= radius)
+
+
+def mobile(a, inv, depth=0.0, radius=1.1):
+    # A positive explicit depth selects the legacy global window.
+    # Infinity is the complete mobile inventory for internal reactions.
+    floor = a.positions[np.isin(a.numbers, [13, 14]), 2].max() - depth
+
+    def eligible(i, hs):
+        if i in inv.locked or inv.locked.intersection(hs):
+            return False
+        if depth > 0:
+            return a.positions[i, 2] >= floor
+        return open_above(a, i, hs, radius)
+
+    oh = {o: h for o, h in inv.oh.items() if eligible(o, [h])}
+    me = {c: v for c, v in inv.methyl.items() if eligible(c, v[1])}
     return oh, me
+
+
+def sites(a, depth=0.0, radius=1.1):
+    return mobile(a, inventory(a), depth, radius)
 
 
 def unit(v):
@@ -75,8 +125,8 @@ def ring(axis, angle):
     return np.cos(angle) * u + np.sin(angle) * np.cross(axis, u)
 
 
-def methyl(al, axis, phi):
-    c = al + 1.96 * axis
+def methyl(al, axis, phi, length=1.96):
+    c = al + length * axis
     return [c] + [
         c + 1.09 * (axis / 3 + np.sqrt(8) / 3 * ring(axis, phi + 2 * np.pi * k / 3))
         for k in range(3)
@@ -137,7 +187,11 @@ def fits(surface, frag, probe, scale):
 
 @dataclass(frozen=True)
 class Rules:
-    depth: float = 3.0
+    depth: float = 0.0
+    site_probe: float = 1.1
+    exchange_weight: float = 1.0
+    exchange_reach: float = 3.6
+    bridge_opening: float = 0.0
     pair_weight: float = 0.5
     trials: int = 12
     scale: float = 0.88
@@ -164,7 +218,7 @@ def close_pairs(a, mapping, cutoff):
 
 def sweep(a, kind, rules, rng, budget=None, *, allow: SiteFilter | None = None):
     """One randomized pass. IDs refer to input order until compacted at return."""
-    oh, me = sites(a, rules.depth)
+    oh, me = sites(a, rules.depth, rules.site_probe)
     group = oh if kind == "TMA" else me
     tasks = [(i,) for i in group]
     rng.shuffle(tasks)
@@ -208,17 +262,73 @@ def sweep(a, kind, rules, rng, budget=None, *, allow: SiteFilter | None = None):
                 b.extend(frag)
                 deleted.update(remove)
                 events.append(
-                    {"sites": list(ids), "phi_rad": float(phi), "ch4": len(ids)}
+                    {
+                        "sites": list(ids),
+                        "phi_rad": float(phi),
+                        "ch4": len(ids),
+                        "path": (
+                            "hydrolysis"
+                            if kind == "H2O"
+                            else "direct_pair"
+                            if len(ids) == 2
+                            else "single"
+                        ),
+                    }
                 )
                 break
         else:
             blocked += 1
+    dry = []
+    if kind == "TMA" and rules.bridge_opening > 0:
+        dry = list(candidates(a, inventory(a), rules.site_probe, open_above))
+        rng.shuffle(dry)
+        used = set()
+        for o, x, y in dry:
+            if budget is not None and len(events) >= budget:
+                break
+            if {x, y} & used or rng.random() >= rules.bridge_opening:
+                continue
+            if allow is not None and not allow(a, (o,)):
+                excluded += 1
+                continue
+            # Keep atom IDs stable until the common deletion below.
+            live = np.ones(len(b), bool)
+            live[list(deleted)] = False
+            mapping = np.cumsum(live) - 1
+            surface = b[live]
+            for k, phi in enumerate(rng.uniform(-np.pi, np.pi, rules.trials)):
+                ids = (o, x, y) if k % 2 == 0 else (o, y, x)
+                trial = try_open(
+                    surface, mapping[list(ids)], phi, rules.scale, rules.tma_probe
+                )
+                if trial is None:
+                    continue
+                pos, frag = trial
+                al = len(b)
+                b.positions[o] = pos
+                b.extend(frag)
+                used.update((x, y))
+                product = [*ids, al, al + 9]
+                events.append(
+                    {
+                        "path": "opening",
+                        "sites": list(ids),
+                        "ch4": 0,
+                        "product_indices": [
+                            i - sum(j < i for j in deleted) for i in product
+                        ],
+                        "phi_rad": float(phi),
+                    }
+                )
+                break
+            else:
+                blocked += 1
     if deleted:
         del b[sorted(deleted)]
     methane = sum(e["ch4"] for e in events)
     balanced(a, b, kind, len(events), methane)
     return b, {
-        "sites_before": len(group),
+        "sites_before": len(group) + len(dry),
         "blocked": blocked,
         **({"excluded": excluded} if allow is not None else {}),
         "events": events,
@@ -228,7 +338,7 @@ def sweep(a, kind, rules, rng, budget=None, *, allow: SiteFilter | None = None):
 
 def condense(a, rules, rng, weight, *, allow: SiteFilter | None = None):
     """Optional terminal Al–OH pair -> Al–O–Al + H2O. One pass, no rates."""
-    oh, _ = sites(a, rules.depth)
+    oh, _ = sites(a, np.inf)
     anchors = defaultdict(set)
     ii, jj = neighbor_list("ij", a, {("O", "Al"): 2.35, ("O", "Si"): 2.05})
     for i, j in zip(ii.tolist(), jj.tolist()):

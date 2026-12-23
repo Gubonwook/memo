@@ -13,6 +13,7 @@ import numpy as np
 from ase import Atom, Atoms
 from ase.build import molecule
 from ase.constraints import FixAtoms
+from ase.geometry import find_mic
 from pymatgen.core import Lattice, Structure
 from pymatgen.core.surface import SlabGenerator
 from pymatgen.io.ase import AseAtomsAdaptor
@@ -63,7 +64,7 @@ def _pick_surface_cation(slab: Atoms, material: str) -> int:
 
 def build_surface(material: str, *, repeat: int = 2, slab_ang: float = 13.0,
                   vacuum_ang: float = 20.0, freeze_ang: float = 3.5) -> tuple[Atoms, Atoms]:
-    """Return pristine slab and *single-site* OH-decorated slab (both unrelaxed)."""
+    """Return pristine slab and one dissociatively adsorbed H2O (both unrelaxed)."""
     if repeat < 2:
         raise ValueError("repeat >= 2 required to limit lateral TMA periodic-image overlap")
     generator = SlabGenerator(
@@ -90,6 +91,25 @@ def build_surface(material: str, *, repeat: int = 2, slab_ang: float = 13.0,
     hydrated = base.copy()
     cation_idx = _pick_surface_cation(hydrated, material)
     metal_xyz = hydrated.positions[cation_idx].copy()
+    # Protonate a nearby lattice O before appending the designated terminal
+    # OH. Removing its H in assemble_exchange_product keeps these IDs valid.
+    offsets, distances = find_mic(base.positions - metal_xyz, base.cell, base.pbc)
+    candidates = []
+    for i in np.argsort(distances):
+        if base[i].symbol != "O" or distances[i] > 3.6 or offsets[i, 2] < -1.6:
+            continue
+        for tilt in (0.0, 0.4, 0.8):
+            direction = np.array([0., 0., 1.]) + tilt * offsets[i] / distances[i]
+            pos = base.positions[i] + 0.98 * direction / np.linalg.norm(direction)
+            _, d = find_mic(base.positions - pos, base.cell, base.pbc)
+            gap = np.delete(d, i).min()
+            if gap > 1.3 and np.linalg.norm(pos - metal_xyz - [0, 0, 1.7]) > 1.4:
+                candidates.append((gap - 0.25 * distances[i], int(i), pos))
+    if not candidates:
+        raise ValueError("No accessible lattice oxygen for water dissociation")
+    _, partner, h_pos = max(candidates, key=lambda item: item[0])
+    partner_h = len(hydrated)
+    hydrated.append(Atom("H", h_pos))
     new_oxygen_xyz = metal_xyz + np.array([0, 0, 1.82 if material == "Al2O3" else 1.63])
     hydrated.append(Atom("O", new_oxygen_xyz))
     site = len(hydrated) - 1
@@ -113,8 +133,9 @@ def build_surface(material: str, *, repeat: int = 2, slab_ang: float = 13.0,
     hydrated.info = dict(base.info)
     hydrated.info.update({"oh_o_index": int(site), "oh_h_index": int(len(hydrated) - 1),
                           "oh_anchor_index": int(cation_idx),
-                          "termination": "one top-surface Al/Si atom capped by terminal OH",
-                          "warning": "single OH only; other dangling bonds may remain"})
+                          "partner_o_index": partner, "partner_h_index": partner_h,
+                          "termination": "dissociated H2O on a surface cation and lattice O",
+                          "warning": "unrelaxed water pair; other dangling bonds may remain"})
     return base, hydrated
 
 

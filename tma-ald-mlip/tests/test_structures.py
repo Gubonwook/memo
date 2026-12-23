@@ -22,7 +22,12 @@ def test_inputs_balanced_and_periodic(material):
     bare, surface = build_surface(material)
     tma, ch4 = build_tma(), build_methane()
     adduct, product = assemble_adsorption(surface, tma), assemble_exchange_product(surface, tma)
-    assert len(surface) == len(bare) + 2  # terminal O + H OH group
+    assert Counter(surface.symbols) == Counter(bare.symbols) + Counter(O=1, H=2)
+    assert surface.numbers.sum() % 2 == 0
+    j, k = surface.info["partner_o_index"], surface.info["partner_h_index"]
+    assert j < len(bare) and surface.symbols[j] == "O" and surface.symbols[k] == "H"
+    assert surface.get_distance(j, k, mic=True) == pytest.approx(0.98)
+    assert product.get_distance(j, k, mic=True) == pytest.approx(0.98)
     assert np.all(surface.pbc == [True, True, False])
     assert not tma.pbc.any() and not ch4.pbc.any()
     assert tma.get_chemical_formula() == "C3H9Al"
@@ -42,4 +47,3 @@ def test_extxyz_roundtrip_and_manifest(tmp_path):
     assert any(isinstance(c, FixAtoms) for c in surface.constraints)
     assert "oh_o_index" in surface.info and "oh_h_index" in surface.info
     assert len(surface) > 200
-

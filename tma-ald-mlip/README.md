@@ -2,6 +2,8 @@
 
 **[성장 모델 실행법과 검증 범위](GROWTH_ko.md)** · [확장 방법](GROWTH_ko.md#extensions) · [cycle driver](src/ald_mlip/engine.py) · [TMA/H₂O](src/ald_mlip/tma_water.py) · [surface reactions](src/ald_mlip/pulses.py) · [relaxation and MD](src/ald_mlip/dynamics.py)
 
+The default TMA pulse now includes a separate DMA → MMA exchange pass. Local vertical clearance replaces the old global height window. See [reaction controls and composition checks](GROWTH_ko.md) and [the comparison script](scripts/compare_exchange.py). Dry bridge opening and OH condensation are opt-in.
+
 Use `tma-grow` for repeated pulses on a hydroxylated slab. Geometric rules generate ligand-exchange products. SevenNet provides forces for relaxation and post-water MD. Start with a geometry check from this directory.
 
 ```bash
@@ -9,7 +11,7 @@ python -m pip install -e .
 tma-grow examples/Al2O3/multi_oh.xyz --geometry-only --cycles 2 --out work/preview
 ```
 
-The earlier `tma-ald` single-site workflow is documented below. For growth, use the multi-OH input or your own relaxed slab.
+The `tma-ald` single-reaction workflow is documented below. For growth, use the multi-OH input or your own relaxed slab.
 
 # TMA adsorption / first ligand exchange on Al₂O₃ and SiO₂ — MLIP starter workflow
 
@@ -29,6 +31,8 @@ relaxations of gas molecules and hydroxylated oxide surfaces, and calculates a
 
 Here `M` is a surface Al or Si atom. This is a **site model**, not a claim that
 the real ALD film has a single OH or adopts these particular terminations.
+
+Regenerate reference inputs with `tma-ald generate --out new_inputs` and relax them in a fresh work directory. The reference surface now contains one dissociated water molecule with a second proton on a lattice O. The existing `mma_product` filename is retained for compatibility. Its one-exchange product is DMA, O–Al(CH₃)₂.
 
 ## What ships
 

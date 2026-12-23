@@ -48,7 +48,7 @@ def endpoint(a, folder, calc, cfg, process):
     return result
 
 
-def pulse(a, step, folder, calc, cfg, process, rng, allow):
+def pulse(a, step, folder, calc, cfg, process, rng, allow, follow_rng):
     before = a.copy()
     events = []
     empty = 0
@@ -68,6 +68,8 @@ def pulse(a, step, folder, calc, cfg, process, rng, allow):
         dump(dest / "events.json", batch if step.single_pass else record)
         if batch:
             result = endpoint(trial, dest, calc, cfg, process)
+            if hasattr(process, "check_batch"):
+                process.check_batch(trial, batch)
             dump(dest / "relax.json", result)
             a = trial
             events.extend(batch)
@@ -85,14 +87,29 @@ def pulse(a, step, folder, calc, cfg, process, rng, allow):
         if empty >= cfg.patience:
             stop = "no_fit"
             break
+    # Optional local chemistry follows the last relaxed pass, even at the
+    # incident-molecule cap. It consumes no extra pulse budget.
+    if hasattr(process, "follow_up"):
+        follow = process.follow_up(a, step, follow_rng, allow)
+        if follow is not None:
+            trial, record = follow
+            dest = folder / "follow_up"
+            dest.mkdir()
+            snapshot(dest / "before.xyz", a)
+            dump(dest / "events.json", record)
+            if record["events"]:
+                result = endpoint(trial, dest, calc, cfg, process)
+                dump(dest / "relax.json", result)
+                a = trial
+                events.extend(record["events"])
     process.verify(before, a, step, events)
     return a, events, stop
 
 
 def simulate(cfg, process: Process, *, study: Study | None = None):
     a = load_slab(cfg, process)
-    rng, md_rng = [
-        np.random.default_rng(s) for s in np.random.SeedSequence(cfg.seed).spawn(2)
+    rng, md_rng, local_rng, follow_rng = [
+        np.random.default_rng(s) for s in np.random.SeedSequence(cfg.seed).spawn(4)
     ]
     out = cfg.out
     out.mkdir(parents=True, exist_ok=False)
@@ -132,7 +149,7 @@ def simulate(cfg, process: Process, *, study: Study | None = None):
             "cycle": cycle,
             "phase": phase,
             "mode": "geometry" if calc is None else "SevenNet",
-            "accepted": len(events),
+            "accepted": sum(not e.get("internal", False) for e in events),
             "stop": stop,
             "area_A2": area,
             "delta_mass_ng_cm2": (current - mass) * 16.60539067 / area,
@@ -168,7 +185,17 @@ def simulate(cfg, process: Process, *, study: Study | None = None):
         for step in process.steps(cycle):
             folder = out / f"{cycle:04}_{step.name}"
             allow = None if study is None else partial(study.allow, cycle, step.name)
-            a, events, stop = pulse(a, step, folder, calc, cfg, process, rng, allow)
+            a, events, stop = pulse(
+                a,
+                step,
+                folder,
+                calc,
+                cfg,
+                process,
+                local_rng if step.single_pass else rng,
+                allow,
+                follow_rng,
+            )
             report(cycle, step.name, folder, events, stop)
         if calc is not None and cfg.ramp:
             folder = out / f"{cycle:04}_MD"
