@@ -52,7 +52,7 @@ def _options(a, inv, rules):
                         yield dist, al, c, other, anchor, donor, h, shift
 
 
-def exchange(a, rules, rng, allow=None):
+def exchange(a, rules, rng, allow=None, *, limit=None):
     """DMA + M-OH -> M-O-Al(CH3)-O* + CH4. No precursor consumed."""
     inv = inventory(a)
     options = list(_options(a, inv, rules))
@@ -62,6 +62,8 @@ def exchange(a, rules, rng, allow=None):
     removed, used, events = set(), set(), []
     drawn = {}
     for dist, al, c, other, anchor, donor, h, shift in options:
+        if limit is not None and len(events) >= limit:
+            break
         if used.intersection((al, donor, anchor)):
             continue
         if allow is not None and not allow(a, (donor,)):

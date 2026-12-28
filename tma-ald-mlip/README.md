@@ -1,5 +1,7 @@
 # TMA/H₂O Al₂O₃ growth with SevenNet and ASE
 
+**[3 nm × 3 nm TMA 포화와 국부 완화 → 전체 가수분해 → 600 K MD](STEP_3NM_ko.md)** · `tma-step`
+
 **[3 nm × 3 nm 두 기판에서 첫 TMA 한 분자 확인하기](START_3NM_ko.md)** · `tma-start`
 
 **[성장 모델 실행법과 검증 범위](GROWTH_ko.md)** · [확장 방법](GROWTH_ko.md#extensions) · [cycle driver](src/ald_mlip/engine.py) · [TMA/H₂O](src/ald_mlip/tma_water.py) · [surface reactions](src/ald_mlip/pulses.py) · [relaxation and MD](src/ald_mlip/dynamics.py)

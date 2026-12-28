@@ -1,0 +1,78 @@
+# 두 기판에서 TMA 포화부터 600 K 열처리까지
+
+**목적**은 첫 사이클에서 어느 흡착, 치환, 완화 단계부터 구조가 달라지는지 찾는 것이다. `tma-step`은 반응 생성물을 규칙으로 만들고 SevenNet으로 힘을 구한다. TMA 입사 과정, 반응 장벽, 실제 노출량은 계산하지 않는다. 이 문서는 실행 전 설계이며 계산 결과는 포함하지 않는다.
+
+## 한 단계씩 실행
+
+[셀 준비와 설치 방법](START_3NM_ko.md)을 따라 SevenNet이 있는 환경의 저장소에서 `python -m pip install -e .`를 실행한다. 아래 명령은 `tma-ald-mlip` 디렉터리 기준이다. 각 단계가 끝날 때 해당 파일을 검토하고 다음 명령을 실행한다. 자동으로 다음 단계에 진입하지 않는다.
+
+```bash
+export MODEL=/path/to/checkpoint.pth
+export DEVICE=cuda
+export ROOT=work/paired
+# 필요한 경우에만 체크포인트에 맞춰 MODAL도 지정한다.
+bash scripts/paired_steps.sh cells
+```
+
+초기 셀은 결정질 Al₂O₃와 SiO₂, 면적 9 nm², 해리된 물 23개, 목표 OH 46개다. `cells/<기판>/cell.json`에서 실제 OH와 면내 변형률을 확인한다. 정사각형 변형을 피하려면 첫 명령 대신 `tma-start --material both --until build --geometry-only --native --out "$ROOT/cells"`를 사용한다.
+
+### 1A. 첫 DMA와 힘 비교
+
+```bash
+bash scripts/paired_steps.sh first
+```
+
+처음에만 기판을 하부 고정 조건으로 완화한다. 노출된 OH를 무작위 순서로 탐색해 충돌 없는 DMA 한 개를 만든다. TMA 기체를 그대로 놓아 보는 기존 `tma-start --until adsorb`와 구별한다. 여기서는 첫 리간드 교환이 일어났다고 가정한다.
+
+- 기본 `REGION=crop`은 새 Al 중심 반경 5 Å의 원자만 움직인다. 5–12 Å 구간은 고정 완충층이다. 12 Å 밖의 원자는 SevenNet 입력에서 제외한다. 원래 xy 주기 경계와 하부 고정층은 유지한다.
+- `REGION=full`은 같은 반경 5 Å만 움직인다. 이때 SevenNet에는 전체 셀을 넣는다. 두 모드 모두 완화 도중 선택한 원자 목록은 고정된다.
+- 두 모드 모두 첫 DMA의 완화 직전과 직후에 각각 같은 좌표에서 전체 셀과 국부 셀의 힘을 비교한다. `first/<기판>/first_force_check.json`의 `before`, `after`에서 활성 원자의 최대 차이, RMS 차이, 중심 Al 차이와 원자별 힘 벡터를 본다. 단위는 eV/Å다. 완화 경로는 선택한 모드 하나만 실행한다.
+- 최대 벡터 차이가 완화 기준 0.05 eV/Å를 넘으면 경고한다. 이 기준은 진단용이며 오차 보증이 아니다. 버퍼 7 Å는 시작값이다. 모델의 메시지 전달 범위에 따라 바깥 원자의 영향이 남을 수 있다. 차이가 크면 완충층을 넓히거나 같은 초기 셀로 `full`을 사용해 **첫 DMA부터** 다시 만든다. 잘린 영역의 총에너지로 다른 흡착 자리의 안정성을 비교하지 않는다.
+
+기존 결과를 보존하면서 Al₂O₃만 다시 비교하는 예시다.
+
+```bash
+tma-step first "$ROOT/cells/Al2O3/surface.xyz" --region full \
+  --model "$MODEL" --device "$DEVICE" --out work/reference_Al2O3
+```
+
+### 1B. 순차 교환과 포화
+
+```bash
+bash scripts/paired_steps.sh saturate
+```
+
+첫 DMA의 `final.xyz`부터 이어간다. 새 TMA 한 개마다 다음을 반복한다.
+
+1. M–OH + Al(CH₃)₃ → M–O–Al(CH₃)₂ + CH₄. DMA 한 개를 만든 뒤 국부 완화한다.
+2. 이미 붙은 DMA에서 인접 OH와의 두 번째 교환이 가능하면 한 건씩 MMA와 CH₄를 만들고 같은 방식으로 다시 완화한다. 새 TMA를 소모하지 않는다. 처음부터 OH 두 개에 MMA를 넣는 경로는 끈다.
+3. 완화된 구조에서 인접 OH, 남은 메틸과 노출 OH를 다시 찾는다. CH₃가 두 Al에 걸친 경우에는 가까운 Al에 한 번 배정하고 별도 집계한다.
+4. 후속 교환과 새 DMA 배치가 모두 실패한 전체 탐색이 연속 3회이면 기하학적 포화로 기록한다. 기본값은 OH당 24개 방향, 256개 반응 상한이다. 첫 DMA조차 들어가지 않거나 상한에 걸리면 실패로 종료한다.
+
+`events.csv`는 반응 직후의 DMA, MMA, 메틸 브리지, OH, 누적 증착 Al/nm²를 담는다. `stop.json`에는 이번 사이클의 TMA와 CH₄ 수가 있다. 각 반응의 `event.json`, `initial.xyz`, `final.xyz`, `region.json`으로 원자 번호를 추적한다. 이 방식은 무작위 순서와 충돌 기준에 의존한다. 여러 seed에서 반복해야 순서 민감도를 추정할 수 있다.
+
+### 2A. 전체 가수분해와 완화 한 번
+
+```bash
+bash scripts/paired_steps.sh water
+```
+
+모든 Al–CH₃를 Al–OH로 동시에 바꾼다. DMA당 H₂O 2개, MMA당 1개를 소비하며 치환마다 CH₄ 1개를 방출한다고 가정한다. 기체는 원소 수지에만 포함한다. 물의 접근성 제한은 적용하지 않는다. OH 방향을 바꿔도 충돌을 피하지 못하거나 미배정 C가 있으면 중단한다. 모든 치환 후 기존 하부 고정층을 제외한 셀 전체를 한 번 완화한다. `water.json`에서 두 반쪽 반응의 CH₄ 총합이 투입 TMA 수의 3배인지 확인한다.
+
+### 2B. 승온, 유지, 최종 완화
+
+```bash
+bash scripts/paired_steps.sh anneal
+```
+
+Langevin MD로 300→600 K를 1 ps에 걸쳐 승온하고 600 K에서 1 ps 유지한다. 시간 간격은 0.25 fs이며 총 8,000스텝이다. 하부 고정층 외에는 전부 움직인다. `temperature.csv`에서 목표 온도와 실제 온도를 비교한다. `md.xyz`는 온도 변화 중 좌표, `hot.xyz`는 MD 종료 좌표, `final.xyz`는 마지막 FIRE 에너지 최소화 후 구조다. 최종 완화는 별도의 냉각 MD를 포함하지 않는다.
+
+## 막 형성 검토
+
+`network_before.json`, `network_hot.json`, `network.json`에서 순서대로 열처리 전, 고온 종료, 최종 완화 구조를 비교한다.
+
+- `ald_Al`로 도입 사이클을 표시한 Al만 중심으로 센다. Al–O 거리 2.35 Å 이내의 기판 O도 배위수에 포함한다.
+- 증착 Al끼리 O를 공유하면 연결한다. `shared_O`, `largest_fraction`, 각 클러스터의 `wrap_xy`를 본다. 셀 경계를 한 번 넘는 결합만으로 연결막이라고 판정하지 않는다. 주기 방향을 감는 닫힌 경로가 있는지 검사한다.
+- Al–O 거리 목록, 배위수 분포, 증착 Al 높이를 함께 본다. 한 사이클과 2 ps MD로 비정질 여부나 정상 성장률을 판정할 수 없다. 물 단계에서 탄소를 모두 제거하도록 가정했으므로 잔류 C=0은 실험적 예측이 아니다. 강제 축합이나 물 탈착은 넣지 않았다. H와 OH 누적도 함께 점검한다.
+
+다음 사이클은 `tma-step first "$ROOT/anneal/Al2O3/final.xyz" --model "$MODEL" --device "$DEVICE" --out work/cycle2_first`처럼 시작할 수 있다. 원자별 태그와 고정 조건이 포함된 ASE extended XYZ를 유지한다. `--modal`이 필요한 모델은 개별 명령에도 동일하게 지정한다. 두 기판 스크립트는 완료된 결과를 건너뛰므로 설정을 바꿔 처음부터 비교할 때는 새 ROOT를 사용한다.
