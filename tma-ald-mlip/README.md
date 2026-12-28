@@ -1,5 +1,7 @@
 # TMA/H₂O Al₂O₃ growth with SevenNet and ASE
 
+**[3 nm × 3 nm 두 기판에서 첫 TMA 한 분자 확인하기](START_3NM_ko.md)** · `tma-start`
+
 **[성장 모델 실행법과 검증 범위](GROWTH_ko.md)** · [확장 방법](GROWTH_ko.md#extensions) · [cycle driver](src/ald_mlip/engine.py) · [TMA/H₂O](src/ald_mlip/tma_water.py) · [surface reactions](src/ald_mlip/pulses.py) · [relaxation and MD](src/ald_mlip/dynamics.py)
 
 The default TMA pulse now includes a separate DMA → MMA exchange pass. Local vertical clearance replaces the old global height window. See [reaction controls and composition checks](GROWTH_ko.md) and [the comparison script](scripts/compare_exchange.py). Dry bridge opening and OH condensation are opt-in.
