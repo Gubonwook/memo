@@ -16,8 +16,9 @@ from .exchange import check_exchange, exchange
 from .film import deposited, network, summary
 from .first_tma import relax_stage
 from .hydrolysis import replace_all
+from .incoming import Search
 from .local import local_relax
-from .pulses import Rules, balanced, inventory, sweep, validate
+from .pulses import Rules, balanced, inventory, validate
 from .tma_water import audit
 
 
@@ -60,8 +61,8 @@ def parse(argv=None):
     return cfg
 
 
-def record(out, a, number, action, ch4):
-    row = {"event": number, "action": action, "CH4_out": ch4, **summary(a)}
+def record(out, a, number, action, ch4, inv=None):
+    row = {"event": number, "action": action, "CH4_out": ch4, **summary(a, inv)}
     path = out / "events.csv"
     with path.open("a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(row))
@@ -80,8 +81,7 @@ def save(a, cfg, state):
     snapshot(cfg.out / "final.xyz", a)
 
 
-def check_ligands(a, al, expected, anchors):
-    inv = inventory(a)
+def check_ligands(inv, al, expected, anchors):
     if (
         sum(owner == al for owner, _ in inv.methyl.values()) != expected
         or not set(anchors) <= inv.near[al]["O"]
@@ -111,17 +111,27 @@ def saturate(a, calc, cfg):
     initial = a.copy()
     count = 1 if resume else 0
     incoming = gas = empty = 0
-    record(cfg.out, a, count, "resume" if resume else "start", 0)
+    inv = inventory(a)
+    record(cfg.out, a, count, "resume" if resume else "start", 0, inv)
+    search = None
     while count < cfg.max_events:
         rng = np.random.default_rng([cfg.seed, int(a.info["ald_cycle"]), count, empty])
         # Inspect all existing DMA donors again after every accepted relaxation.
-        b, r = exchange(a, rules, rng, limit=1)
+        if search is None:
+            b, r = exchange(a, rules, rng, limit=1, inv=inv)
+            if not r["events"]:
+                search = Search(a, inv, rules)
+        else:
+            # A failed pose pass did not change the geometry. The sequential
+            # exchange rule is deterministic with exchange_weight=1.
+            r = {"events": []}
+
         if r["events"]:
             event = r["events"][0]
             al, *anchors = event["product_indices"]
             expected = 1
         else:
-            b, r = sweep(a, "TMA", rules, rng, budget=1)
+            b, r = search.attempt(rng)
             if not r["events"]:
                 empty += 1
                 dump(cfg.out / f"empty_{count:04}_{empty}.json", r)
@@ -159,7 +169,7 @@ def saturate(a, calc, cfg):
             event = r["events"][0]
             # The single-OH rule deletes one H, then appends Al(CH3)2.
             o = event["sites"][0]
-            h = inventory(a).oh[o]
+            h = event["H"]
             anchors = [o - int(h < o)]
             al = len(a) - 1
             if b.symbols[al] != "Al" or len(b) != al + 9:
@@ -168,6 +178,7 @@ def saturate(a, calc, cfg):
             event.update(product_indices=[al, *anchors], H=h)
             incoming += 1
             expected = 2
+        search = None
         if al not in deposited(b):
             raise RuntimeError("A substrate Al was assigned a film reaction")
         count += 1
@@ -185,13 +196,13 @@ def saturate(a, calc, cfg):
                 print(
                     "Warning: cropped force difference exceeds fmax. Check buffer or use --region full."
                 )
-        audit(b)
+        inv = audit(b)
         if expected == 1:
             check_exchange(b, [event])
-        check_ligands(b, al, expected, anchors)
+        check_ligands(inv, al, expected, anchors)
         balanced(initial, b, "TMA", incoming, gas)
         a = b
-        record(cfg.out, a, count, event["path"], 1)
+        record(cfg.out, a, count, event["path"], 1, inv)
         if cfg.stage == "first":
             save(a, cfg, "first")
             return

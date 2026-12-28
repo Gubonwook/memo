@@ -6,7 +6,7 @@ from itertools import combinations
 import numpy as np
 from ase.neighborlist import neighbor_list
 
-from .pulses import BONDS, inventory, mobile
+from .pulses import BONDS, inventory
 
 
 def components(ids, links):
@@ -40,10 +40,13 @@ def deposited(a):
     return set(np.flatnonzero(a.arrays["ald_Al"] > 0).tolist())
 
 
-def summary(a):
+def summary(a, inv=None):
     film = deposited(a)
-    inv = inventory(a)
-    exposed = mobile(a, inv)[0]
+    if inv is None:
+        inv = inventory(a)
+    unlocked = sum(
+        o not in inv.locked and h not in inv.locked for o, h in inv.oh.items()
+    )
     ligands = Counter(al for al, _ in inv.methyl.values())
     area = float(np.linalg.norm(np.cross(*a.cell[:2]))) / 100
     return {
@@ -56,8 +59,8 @@ def summary(a):
         "bridging_CH3": len(inv.bridges),
         "C": int(np.sum(a.numbers == 6)),
         "OH": len(inv.oh),
-        "OH_exposed": len(exposed),
-        "OH_excluded": len(inv.oh) - len(exposed),
+        "OH_unlocked": unlocked,
+        "OH_fixed": len(inv.oh) - unlocked,
         "H": int(np.sum(a.numbers == 1)),
         "O": int(np.sum(a.numbers == 8)),
     }

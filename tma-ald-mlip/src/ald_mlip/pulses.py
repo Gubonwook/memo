@@ -158,6 +158,9 @@ def fragment(a, kind, ids, sites_map, phi):
     return Atoms("AlCH3CH3", coords)
 
 
+RADII = {1: 0.77, 6: 1.46, 8: 1.12, 13: 1.15, 14: 1.15}
+
+
 def fits(surface, frag, probe, scale):
     # Incident +z line-of-sight probe from the first retained atom.
     delta = surface.positions - frag.positions[0]
@@ -167,10 +170,9 @@ def fits(surface, frag, probe, scale):
         if find_mic(above, surface.cell, surface.pbc)[1].min() < probe:
             return False
     # Cross-fragment distances, including images of the nonorthogonal surface.
-    radii = {1: 0.77, 6: 1.46, 8: 1.12, 13: 1.15, 14: 1.15}
     limit = (
         np.add.outer(
-            [radii[i] for i in frag.numbers], [radii[i] for i in surface.numbers]
+            [RADII[i] for i in frag.numbers], [RADII[i] for i in surface.numbers]
         )
         * scale
     )

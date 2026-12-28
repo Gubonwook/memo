@@ -76,11 +76,14 @@ def test_resume_stops_only_after_complete_empty_passes(monkeypatch, tmp_path):
         return obj, {"events": []}
 
     monkeypatch.setattr(step, "exchange", empty)
-    monkeypatch.setattr(step, "sweep", empty)
+    monkeypatch.setattr(step, "inventory", lambda a: "inventory")
+    factory = MagicMock(return_value=SimpleNamespace(attempt=empty))
+    monkeypatch.setattr(step, "Search", factory)
     for name in ["record", "save", "balanced"]:
         monkeypatch.setattr(step, name, MagicMock())
     step.saturate(obj, None, cfg)
-    assert calls == [{"limit": 1}, {"budget": 1}] * 3
+    assert calls == [{"limit": 1, "inv": "inventory"}, {}, {}, {}]
+    factory.assert_called_once()
     step.save.assert_called_once_with(obj, cfg, "saturated")
     cfg.max_events = 1
     step.save.reset_mock()

@@ -7,6 +7,7 @@ from ase.geometry import find_mic
 from scipy.spatial.transform import Rotation
 
 from .pulses import balanced, fits, inventory, mobile, unit
+from .spatial import PeriodicIndex
 
 
 def _shift(a, al, anchor, donor):
@@ -30,12 +31,29 @@ def _options(a, inv, rules):
     groups = defaultdict(list)
     for c, (al, _) in inv.methyl.items():
         groups[al].append(c)
+    if not groups or not oh:
+        return
+    indexed = (
+        len(groups) * len(oh) > 32
+        and rules.exchange_reach > 0
+        and np.array_equal(a.pbc, [True, True, False])
+    )
+    tree = (
+        PeriodicIndex(a.positions, a.cell, rules.exchange_reach, list(oh))
+        if indexed
+        else None
+    )
     for al, cs in groups.items():
         if len(cs) != 2 or al in inv.locked or any(c not in me for c in cs):
             continue
         oxygens = inv.near[al]["O"]
-        for donor, h in oh.items():
-            if a.get_distance(al, donor, mic=True) > rules.exchange_reach:
+        donors = sorted(set(tree.near(al)[0].tolist())) if tree is not None else oh
+        for donor in donors:
+            h = oh[donor]
+            if (
+                tree is None
+                and a.get_distance(al, donor, mic=True) > rules.exchange_reach
+            ):
                 continue
             # Require a proton donor attached to another surface cation.
             if not (inv.near[donor]["Si"] | (inv.near[donor]["Al"] - {al})):
@@ -52,9 +70,10 @@ def _options(a, inv, rules):
                         yield dist, al, c, other, anchor, donor, h, shift
 
 
-def exchange(a, rules, rng, allow=None, *, limit=None):
+def exchange(a, rules, rng, allow=None, *, limit=None, inv=None):
     """DMA + M-OH -> M-O-Al(CH3)-O* + CH4. No precursor consumed."""
-    inv = inventory(a)
+    if inv is None:
+        inv = inventory(a)
     options = list(_options(a, inv, rules))
     rng.shuffle(options)
     options.sort(key=lambda t: t[0])

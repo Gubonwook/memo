@@ -14,7 +14,7 @@ esac
 args=(--model "${MODEL:?set MODEL to your SevenNet checkpoint}" --device "${DEVICE:-cuda}")
 if [[ -n "${MODAL:-}" ]]; then args+=(--modal "$MODAL"); fi
 if [[ "$stage" == first || "$stage" == saturate ]]; then
-    args+=(--region "${REGION:-crop}" --radius "${RADIUS:-5}" --buffer "${BUFFER:-7}")
+    args+=(--trials "${TRIALS:-24}" --region "${REGION:-crop}" --radius "${RADIUS:-5}" --buffer "${BUFFER:-7}")
 fi
 for mat in Al2O3 SiO2; do
     input="$root/$previous/$mat/final.xyz"
