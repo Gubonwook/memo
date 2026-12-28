@@ -42,7 +42,9 @@ def compare_at(a, calc, active, cropped, al, cfg):
         full_forces_eV_A=full.tolist(),
         crop_forces_eV_A=sub.tolist(),
         centre_delta_eV_A=float(
-            np.linalg.norm((full - sub)[np.flatnonzero(active) == al])
+            np.linalg.norm(
+                (full - sub)[np.isin(np.flatnonzero(active), al)], axis=1
+            ).max()
         ),
         exceeds_fmax=report["max_delta_eV_A"] > cfg.fmax,
     )
@@ -51,12 +53,16 @@ def compare_at(a, calc, active, cropped, al, cfg):
 
 def local_relax(a, al, folder, calc, cfg, compare=False):
     validate(a)
-    dist = a.get_distances(al, range(len(a)), mic=True)
+    centres = np.atleast_1d(al).astype(int).tolist()
+    # Union the moving cores and buffers without duplicating shared atoms.
+    dist = np.full(len(a), np.inf)
+    for centre in centres:
+        np.minimum(dist, a.get_distances(centre, range(len(a)), mic=True), out=dist)
     active, included = masks(
         dist, fixed(a), cfg.radius, cfg.buffer, cfg.region == "crop"
     )
     cropped = dist <= cfg.radius + cfg.buffer
-    if not active[al]:
+    if not active[centres].all():
         raise ValueError("Adsorbate centre cannot be fixed")
     ids = np.flatnonzero(included)
     # Keep the original cell including xy periodic images at a cell seam.
@@ -65,7 +71,8 @@ def local_relax(a, al, folder, calc, cfg, compare=False):
     part.set_constraint(FixAtoms(mask=~movable))
     part.calc = calc
     report = {
-        "centre_Al": al,
+        "centre_Al": centres[0] if len(centres) == 1 else centres,
+        "centres": centres,
         "total": len(a),
         "evaluated": len(ids),
         "mobile": int(active.sum()),
@@ -97,4 +104,5 @@ def local_relax(a, al, folder, calc, cfg, compare=False):
         report["after"] = compare_at(a, calc, active, cropped, al, cfg)
     dump(folder / "region.json", report)
     dump(folder / "relax.json", result)
+    report["fire_steps"] = result.get("steps", 0)
     return report

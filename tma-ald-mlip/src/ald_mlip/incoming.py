@@ -4,6 +4,7 @@ from functools import lru_cache
 
 import numpy as np
 from ase import Atoms
+from ase.geometry import find_mic
 from scipy.spatial.transform import Rotation
 
 from .pulses import RADII, balanced, methyl, unit
@@ -63,6 +64,33 @@ def open_direction(xyz, metal, hydrogen):
     return unit(v) if np.linalg.norm(v) > 1e-8 else unit(away)
 
 
+def separated(point, centres, cell, pbc, gap):
+    if not centres:
+        return True
+    return bool(np.all(find_mic(np.asarray(centres) - point, cell, pbc)[1] > gap))
+
+
+def assemble(a, events, products, numbers):
+    # All events refer to the SAME input ordering. Delete donor H atoms together.
+    removed = sorted(event["H"] for event in events)
+    if len(set(removed)) != len(events):
+        raise ValueError("Reused OH in TMA batch")
+    b = a.copy()
+    del b[removed]
+    first = len(b)
+    for j, event in enumerate(events):
+        o = event["sites"][0]
+        event["product_indices"] = [
+            first + j * len(numbers),
+            o - int(np.searchsorted(removed, o)),
+        ]
+    b.extend(
+        Atoms(numbers=np.tile(numbers, len(events)), positions=np.vstack(products))
+    )
+    balanced(a, b, "TMA", len(events), len(events))
+    return b
+
+
 class Search:
     """Reuse neighbourhoods across retries, invalidating on accepted events."""
 
@@ -94,14 +122,23 @@ class Search:
         hydrogen = (ids == h) & (np.sum(xyz**2, axis=1) < 1.24**2)
         return ids, xyz, open_direction(xyz, metal, hydrogen)
 
-    def attempt(self, rng):
+    def attempt(self, rng, limit=1, radius=5.0):
         a, rules = self.a, self.rules
+        # Bound both the intact molecule and the final fragment around the
+        # product Al. The pairwise sphere test also excludes TMA/DMA clashes.
+        extent = max(
+            np.linalg.norm(x - self.dma[0], axis=1).max() for x in (self.tma, self.dma)
+        )
+        gap = float(max(2 * radius, 2 * extent + 2 * max(RADII.values()) * rules.scale))
+        centres, products = [], []
         ids = list(self.oh)
         rng.shuffle(ids)
         result = {
             "events": [],
             "sites_before": len(ids),
             "blocked": 0,
+            "spacing_deferred": 0,
+            "min_spacing_A": gap,
             "ch4": 0,
             "tma_trials": 0,
             "tma_blocked": 0,
@@ -113,13 +150,18 @@ class Search:
         for o in ids:
             h = self.oh[o]
             result["sites_checked"] += 1
+            if centres and not separated(
+                a.positions[o], centres, a.cell, a.pbc, gap - BOND
+            ):
+                result["spacing_deferred"] += 1
+                continue
             neighbours, xyz, direction = self.local(o, h)
             numbers = a.numbers[neighbours]
             # TMA sees the donor H. DMA sees the same neighbours after H loss.
             tlim = limits(self.tnums, numbers, rules.scale)
             rest = xyz[neighbours != h]
             dlim = limits(self.dnums, numbers[neighbours != h], rules.scale)
-            any_contact = False
+            any_contact = deferred = False
             for frame in frames(direction, rng, rules.trials):
                 result["tma_trials"] += 1
                 pose = self.tma @ frame.T
@@ -128,17 +170,23 @@ class Search:
                 any_contact = True
                 trial = self.dma @ frame.T
                 result["dma_trials"] += 1
-                if clear(trial, rest, dlim):
-                    break
+                if not clear(trial, rest, dlim):
+                    continue
+                centre = a.positions[o] + trial[0]
+                if centres and not separated(centre, centres, a.cell, a.pbc, gap):
+                    deferred = True
+                    continue
+                break
             else:
+                if deferred:
+                    result["spacing_deferred"] += 1
+                    continue
                 result["dma_blocked" if any_contact else "tma_blocked"] += 1
                 result["blocked"] += 1
                 continue
-            b = a.copy()
-            del b[h]
-            b.extend(Atoms(numbers=self.dnums, positions=a.positions[o] + trial))
-            balanced(a, b, "TMA", 1, 1)
-            result["ch4"] = 1
+            centres.append(centre)
+            products.append(a.positions[o] + trial)
+            result["ch4"] += 1
             result["events"].append(
                 {
                     "path": "single",
@@ -151,5 +199,8 @@ class Search:
                     "neighbour_images": len(xyz),
                 }
             )
-            return b, result
-        return a, result
+            if len(centres) >= limit:
+                break
+        if not products:
+            return a, result
+        return assemble(a, result["events"], products, self.dnums), result

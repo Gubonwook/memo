@@ -1,11 +1,14 @@
-"""One-TMA-at-a-time deposition, complete hydrolysis and thermal treatment."""
+"""Sequential or batched TMA deposition, complete hydrolysis and thermal treatment."""
 
 from __future__ import annotations
 
 import argparse
 import csv
+import json
 import math
+from copy import copy
 from pathlib import Path
+from time import perf_counter
 
 import numpy as np
 from ase.io import read
@@ -24,7 +27,7 @@ from .tma_water import audit
 
 def parse(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage", choices=["first", "saturate", "water", "anneal"])
+    p.add_argument("stage", choices=["first", "saturate", "compare", "water", "anneal"])
     p.add_argument("input", type=Path, help="One slab in ASE extended XYZ")
     p.add_argument("--out", type=Path, required=True)
     g = p.add_mutually_exclusive_group(required=True)
@@ -38,16 +41,33 @@ def parse(argv=None):
     p.add_argument("--seed", type=int, default=7)
     p.add_argument("--trials", type=int, default=24)
     p.add_argument("--patience", type=int, default=3)
-    p.add_argument("--max-events", type=int, default=256)
+    p.add_argument(
+        "--batch-size",
+        type=int,
+        help="TMA per relaxation, 1 sequential, 0 fill all separated sites",
+    )
+    p.add_argument(
+        "--max-events",
+        type=int,
+        help="Abort limit, default scales with starting OH count",
+    )
     p.add_argument("--steps", type=int, default=600)
     p.add_argument("--fmax", type=float, default=0.05)
     p.add_argument("--ramp-ps", type=float, default=1.0)
     p.add_argument("--hold-ps", type=float, default=1.0)
     p.add_argument("--dt-fs", type=float, default=0.25)
     cfg = p.parse_args(argv)
+    if cfg.batch_size is None:
+        cfg.batch_size = 0 if cfg.stage == "compare" else 1
+    if cfg.stage == "compare" and cfg.batch_size == 1:
+        p.error("Use a batch size >1 or 0 for comparison")
+    if cfg.stage not in ("compare", "saturate") and cfg.batch_size != 1:
+        p.error("Batching requires compare or saturate")
     for k, v in vars(cfg).items():
         if type(v) in (int, float) and (
-            not math.isfinite(v) or v < 0 or (v == 0 and k != "seed")
+            not math.isfinite(v)
+            or v < 0
+            or (v == 0 and k not in ("seed", "batch_size"))
         ):
             p.error(f"Invalid {k}")
     if cfg.radius < 3.5:
@@ -111,10 +131,15 @@ def saturate(a, calc, cfg):
     initial = a.copy()
     count = 1 if resume else 0
     incoming = gas = empty = 0
+    groups = joint = fire = largest = work = 0
+    start = perf_counter()
     inv = inventory(a)
     record(cfg.out, a, count, "resume" if resume else "start", 0, inv)
     search = None
-    while count < cfg.max_events:
+    guard = (
+        cfg.max_events if cfg.max_events is not None else max(256, 2 * len(inv.oh) + 2)
+    )
+    while count < guard:
         rng = np.random.default_rng([cfg.seed, int(a.info["ald_cycle"]), count, empty])
         # Inspect all existing DMA donors again after every accepted relaxation.
         if search is None:
@@ -127,11 +152,10 @@ def saturate(a, calc, cfg):
             r = {"events": []}
 
         if r["events"]:
-            event = r["events"][0]
-            al, *anchors = event["product_indices"]
             expected = 1
         else:
-            b, r = search.attempt(rng)
+            left = guard - count
+            b, r = search.attempt(rng, min(cfg.batch_size or left, left), cfg.radius)
             if not r["events"]:
                 empty += 1
                 dump(cfg.out / f"empty_{count:04}_{empty}.json", r)
@@ -156,6 +180,17 @@ def saturate(a, calc, cfg):
                     cfg.out / "stop.json",
                     {
                         "reason": "no_new_event",
+                        "event_guard": guard,
+                        "batch_size_limit": cfg.batch_size,
+                        "largest_batch": largest,
+                        "TMA_groups": groups,
+                        "multi_TMA_groups": joint,
+                        "local_relaxations": groups + gas - incoming
+                        if calc is not None
+                        else 0,
+                        "fire_steps": fire,
+                        "atoms_x_fire_steps": work,
+                        "saturation_seconds": perf_counter() - start,
                         "empty_passes": empty,
                         "TMA_cycle": total_tma,
                         "CH4_TMA_half_cycle": total_ch4,
@@ -166,29 +201,33 @@ def saturate(a, calc, cfg):
                 )
                 save(a, cfg, "saturated")
                 return
-            event = r["events"][0]
-            # The single-OH rule deletes one H, then appends Al(CH3)2.
-            o = event["sites"][0]
-            h = event["H"]
-            anchors = [o - int(h < o)]
-            al = len(a) - 1
-            if b.symbols[al] != "Al" or len(b) != al + 9:
-                raise RuntimeError("Inconsistent DMA insertion")
-            b.arrays["ald_Al"][al] = int(a.info["ald_cycle"])
-            event.update(product_indices=[al, *anchors], H=h)
-            incoming += 1
+            n = len(r["events"])
+            groups += 1
+            joint += int(n > 1)
+            largest = max(largest, n)
+            for event in r["events"]:
+                al = event["product_indices"][0]
+                if b.symbols[al] != "Al" or al < len(a) - n:
+                    raise RuntimeError("Inconsistent DMA insertion")
+                b.arrays["ald_Al"][al] = int(a.info["ald_cycle"])
+            incoming += n
             expected = 2
         search = None
-        if al not in deposited(b):
+        events = r["events"]
+        centres = [ev["product_indices"][0] for ev in events]
+        if not set(centres) <= deposited(b):
             raise RuntimeError("A substrate Al was assigned a film reaction")
-        count += 1
+        first_group = count == 0
+        count += len(events)
         empty = 0
-        gas += 1
+        gas += len(events)
         folder = cfg.out / f"{count:04}_{'DMA' if expected == 2 else 'MMA'}"
         folder.mkdir()
         dump(folder / "event.json", r)
         b.info["status"] = "UNRELAXED"
-        report = local_relax(b, al, folder, calc, cfg, compare=count == 1)
+        report = local_relax(b, centres, folder, calc, cfg, compare=first_group)
+        fire += report["fire_steps"]
+        work += report["fire_steps"] * report["evaluated"]
         if "before" in report:
             comparison = {key: report[key] for key in ("before", "after")}
             dump(cfg.out / "first_force_check.json", comparison)
@@ -198,11 +237,20 @@ def saturate(a, calc, cfg):
                 )
         inv = audit(b)
         if expected == 1:
-            check_exchange(b, [event])
-        check_ligands(inv, al, expected, anchors)
+            check_exchange(b, events)
+        for event in events:
+            al, *anchors = event["product_indices"]
+            check_ligands(inv, al, expected, anchors)
         balanced(initial, b, "TMA", incoming, gas)
         a = b
-        record(cfg.out, a, count, event["path"], 1, inv)
+        record(
+            cfg.out,
+            a,
+            count,
+            "batch" if len(events) > 1 else events[0]["path"],
+            len(events),
+            inv,
+        )
         if cfg.stage == "first":
             save(a, cfg, "first")
             return
@@ -210,6 +258,50 @@ def saturate(a, calc, cfg):
     raise RuntimeError(
         "Event limit reached before saturation. No saturated snapshot was issued."
     )
+
+
+def compare(a, calc, cfg):
+    """Share one relaxed substrate and calculator. Each arm owns its own atoms."""
+    if "C" in a.symbols or not inventory(a).oh:
+        raise ValueError("Comparison requires a hydroxylated, carbon-free slab")
+    if (
+        a.info.get("ald_stage") != "anneal"
+        and a.info.get("status") != "RELAXED"
+        and calc is not None
+    ):
+        relax_stage(a, cfg.out / "shared_surface", calc, cfg)
+        audit(a)
+    snapshot(cfg.out / "baseline.xyz", a)
+    failed = []
+    for name, size in (("sequential", 1), ("batch", cfg.batch_size)):
+        run = copy(cfg)
+        run.out = cfg.out / name
+        run.batch_size = size
+        run.stage = "saturate"
+        run.out.mkdir()
+        dump(run.out / "config.json", vars(run))
+        try:
+            saturate(a.copy(), calc, run)
+        except (RuntimeError, ValueError, FloatingPointError) as exc:
+            failed.append(name)
+            dump(run.out / "failure.json", {"error": str(exc)})
+            continue
+        stop = json.loads((run.out / "stop.json").read_text())
+        summary_row = json.loads((run.out / "summary.json").read_text())
+        row = {
+            "method": name,
+            "seed": cfg.seed,
+            "mode": "geometry" if calc is None else "SevenNet",
+            **stop,
+            **summary_row,
+        }
+        with (cfg.out / "comparison.csv").open("a", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(row))
+            if not f.tell():
+                writer.writeheader()
+            writer.writerow(row)
+    if failed:
+        raise RuntimeError(f"Incomplete comparison. Inspect {failed}")
 
 
 def water(a, calc, cfg):
@@ -273,6 +365,7 @@ def main(argv=None):
     allowed = {
         "first": (None, "anneal"),
         "saturate": (None, "anneal", "first"),
+        "compare": (None, "anneal"),
         "water": ("saturated",),
         "anneal": ("water",),
     }
@@ -301,6 +394,7 @@ def main(argv=None):
     driver = {
         "first": saturate,
         "saturate": saturate,
+        "compare": compare,
         "water": water,
         "anneal": anneal,
     }[cfg.stage]

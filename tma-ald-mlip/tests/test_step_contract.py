@@ -65,7 +65,7 @@ def test_errors(argv):
 
 
 def test_resume_stops_only_after_complete_empty_passes(monkeypatch, tmp_path):
-    cfg = args("saturate")
+    cfg = args("saturate", "--max-events", "256")
     cfg.out = tmp_path
     obj = MagicMock(info={"ald_stage": "first", "ald_cycle": 1})
     monkeypatch.setattr(step, "summary", lambda a: {"C": 2, "CH3": 2})
